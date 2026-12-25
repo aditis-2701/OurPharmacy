@@ -1,0 +1,6 @@
+{
+  "name": "OurPharma — Independent Medical Store",
+  "description": "A complete, configurable cloud-backed website and admin dashboard for an independent retail or hospital pharmacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

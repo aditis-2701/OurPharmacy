@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isStoreAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'adiiti.sngh@gmail.com' ||
+        firestore.exists(/databases/ai-studio-af3a1e59-b7fe-44d9-8571-84d1f491e3c3/documents/storeAdmins/$(request.auth.uid))
+      );
+    }
+
+    // Public-readable pharmacy logo and verified pharmacist portraits (images only, max 5MB)
+    match /store/public/{fileName} {
+      allow read: if true;
+      allow write: if isStoreAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|svg\\+xml)');
+    }
+
+    // Strictly private drug licence scans (PDF/image, max 10MB)
+    match /store/licences/{fileName} {
+      allow read, write: if isStoreAdmin()
+        && request.resource.size < 10 * 1024 * 1024
+        && (
+          request.resource.contentType == 'application/pdf' ||
+          request.resource.contentType.matches('image/(jpeg|png|webp)')
+        );
+    }
+  }
+}

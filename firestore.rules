@@ -1,0 +1,373 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------------
+    // Primitive Helpers
+    // ------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isValidOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidOptNum(data, key) {
+      return !(key in data) || (data[key] is number && data[key] >= 0 && data[key] <= 1000000);
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isStoreAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'adiiti.sngh@gmail.com' ||
+        exists(/databases/$(database)/documents/storeAdmins/$(request.auth.uid))
+      );
+    }
+
+    function isStorePublished() {
+      return exists(/databases/$(database)/documents/store/profile) &&
+        get(/databases/$(database)/documents/store/profile).data.isPublished == true;
+    }
+
+    // ------------------------------------------------------------------------
+    // Validation Blueprints (called on BOTH create and update)
+    // ------------------------------------------------------------------------
+    function isValidStoreAdmin(data) {
+      return data.keys().hasAll(['uid', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt']) &&
+        isValidId(data.uid) &&
+        isValidOptStr(data, 'email', 254) &&
+        isValidOptStr(data, 'displayName', 120) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidStoreProfile(data) {
+      return data.keys().hasAll([
+          'name', 'pharmacyType', 'inventoryUpdateIntervalDays',
+          'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'tagline', 'welcomeMessage', 'aboutHeading', 'aboutStory',
+          'pharmacyType', 'hospitalDepartment', 'hospitalNotes',
+          'logoUrl', 'brandPrimaryColor', 'brandAccentColor',
+          'address', 'city', 'state', 'pincode',
+          'phone', 'whatsapp', 'contactEmail', 'mapsUrl',
+          'licenceHolderName', 'openingHours', 'sectionsVisible',
+          'inventoryUpdateIntervalDays', 'services', 'isDemo',
+          'lastVerifiedAt', 'lastInventoryUpdatedAt',
+          'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 140 &&
+        isValidOptStr(data, 'tagline', 200) &&
+        isValidOptStr(data, 'welcomeMessage', 600) &&
+        isValidOptStr(data, 'aboutHeading', 160) &&
+        isValidOptStr(data, 'aboutStory', 2000) &&
+        data.pharmacyType in ['retail', 'hospital'] &&
+        isValidOptStr(data, 'hospitalDepartment', 160) &&
+        isValidOptStr(data, 'hospitalNotes', 1000) &&
+        isValidOptStr(data, 'logoUrl', 1000) &&
+        (!('brandPrimaryColor' in data) || isValidColor(data.brandPrimaryColor)) &&
+        (!('brandAccentColor' in data) || isValidColor(data.brandAccentColor)) &&
+        isValidOptStr(data, 'address', 300) &&
+        isValidOptStr(data, 'city', 100) &&
+        isValidOptStr(data, 'state', 100) &&
+        isValidOptStr(data, 'pincode', 12) &&
+        isValidOptStr(data, 'phone', 30) &&
+        isValidOptStr(data, 'whatsapp', 30) &&
+        isValidOptStr(data, 'contactEmail', 254) &&
+        isValidOptStr(data, 'mapsUrl', 500) &&
+        isValidOptStr(data, 'licenceHolderName', 140) &&
+        (!('openingHours' in data) || (data.openingHours is map && data.openingHours.size() <= 7)) &&
+        (!('sectionsVisible' in data) || (data.sectionsVisible is map && data.sectionsVisible.size() <= 10)) &&
+        data.inventoryUpdateIntervalDays is int &&
+        data.inventoryUpdateIntervalDays >= 1 && data.inventoryUpdateIntervalDays <= 90 &&
+        (!('services' in data) || (data.services is list && data.services.size() <= 8)) &&
+        (!('isDemo' in data) || data.isDemo is bool) &&
+        (!('lastVerifiedAt' in data) || data.lastVerifiedAt is timestamp || data.lastVerifiedAt == null) &&
+        (!('lastInventoryUpdatedAt' in data) || data.lastInventoryUpdatedAt is timestamp || data.lastInventoryUpdatedAt == null) &&
+        data.isPublished is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStoreSettings(data) {
+      return data.keys().hasAll(['reminderIntervalDays', 'licenceExpiryWarnDays', 'updatedAt']) &&
+        data.keys().hasOnly(['customDomain', 'reminderIntervalDays', 'licenceExpiryWarnDays', 'updatedAt']) &&
+        isValidOptStr(data, 'customDomain', 200) &&
+        data.reminderIntervalDays is int && data.reminderIntervalDays >= 1 && data.reminderIntervalDays <= 90 &&
+        data.licenceExpiryWarnDays is int && data.licenceExpiryWarnDays >= 7 && data.licenceExpiryWarnDays <= 365 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLicence(data) {
+      return data.keys().hasAll([
+          'licenceNumber', 'licenceType', 'holderName',
+          'hasDocument', 'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'licenceNumber', 'licenceType', 'holderName',
+          'premisesAddress', 'issuedDate', 'validUntil',
+          'hasDocument', 'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.licenceNumber is string && data.licenceNumber.size() >= 2 && data.licenceNumber.size() <= 80 &&
+        data.licenceType is string && data.licenceType.size() >= 2 && data.licenceType.size() <= 100 &&
+        data.holderName is string && data.holderName.size() >= 2 && data.holderName.size() <= 140 &&
+        isValidOptStr(data, 'premisesAddress', 300) &&
+        isValidOptStr(data, 'issuedDate', 20) &&
+        isValidOptStr(data, 'validUntil', 20) &&
+        data.hasDocument is bool &&
+        data.isPublished is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLicenceDoc(data, licenceId) {
+      return data.keys().hasAll(['licenceId', 'fileName', 'storagePath', 'downloadUrl', 'uploadedAt']) &&
+        data.keys().hasOnly(['licenceId', 'fileName', 'storagePath', 'downloadUrl', 'contentType', 'sizeBytes', 'uploadedAt']) &&
+        data.licenceId == licenceId &&
+        data.fileName is string && data.fileName.size() <= 200 &&
+        data.storagePath is string && data.storagePath.size() <= 500 &&
+        data.downloadUrl is string && data.downloadUrl.size() <= 1000 &&
+        isValidOptStr(data, 'contentType', 100) &&
+        (!('sizeBytes' in data) || (data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 10485760)) &&
+        data.uploadedAt is timestamp;
+    }
+
+    function isValidPharmacist(data) {
+      return data.keys().hasAll([
+          'fullName', 'registrationNumber',
+          'isActive', 'isVerified', 'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName', 'qualification', 'registrationNumber',
+          'registrationCouncil', 'photoUrl', 'photoStoragePath',
+          'isActive', 'isVerified', 'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 140 &&
+        isValidOptStr(data, 'qualification', 120) &&
+        data.registrationNumber is string && data.registrationNumber.size() >= 2 && data.registrationNumber.size() <= 80 &&
+        isValidOptStr(data, 'registrationCouncil', 160) &&
+        isValidOptStr(data, 'photoUrl', 1000) &&
+        isValidOptStr(data, 'photoStoragePath', 500) &&
+        data.isActive is bool &&
+        data.isVerified is bool &&
+        data.isPublished is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInventoryItem(data) {
+      return data.keys().hasAll([
+          'name', 'brandName', 'genericName',
+          'category', 'availability', 'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'brandName', 'genericName', 'category',
+          'availability', 'manufacturer', 'ptr', 'ptc', 'mrp',
+          'isPublished', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.brandName is string && data.brandName.size() <= 160 &&
+        data.genericName is string && data.genericName.size() <= 220 &&
+        data.category is string && data.category.size() <= 80 &&
+        data.availability in ['available', 'unavailable', 'unverified'] &&
+        isValidOptStr(data, 'manufacturer', 140) &&
+        isValidOptNum(data, 'ptr') &&
+        isValidOptNum(data, 'ptc') &&
+        isValidOptNum(data, 'mrp') &&
+        data.isPublished is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['action', 'entityType', 'summary', 'actorUid', 'createdAt']) &&
+        data.keys().hasOnly(['action', 'entityType', 'entityId', 'summary', 'actorUid', 'actorEmail', 'createdAt']) &&
+        data.action is string && data.action.size() >= 2 && data.action.size() <= 80 &&
+        data.entityType is string && data.entityType.size() >= 2 && data.entityType.size() <= 60 &&
+        isValidOptStr(data, 'entityId', 128) &&
+        data.summary is string && data.summary.size() <= 400 &&
+        data.actorUid == request.auth.uid &&
+        isValidOptStr(data, 'actorEmail', 254) &&
+        data.createdAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------------
+    // Collection Rules (Single Independent Pharmacy Store)
+    // ------------------------------------------------------------------------
+    match /storeAdmins/{userId} {
+      allow get: if isValidId(userId) && (isStoreAdmin() || (isVerifiedUser() && request.auth.uid == userId));
+      allow list: if isStoreAdmin();
+      allow create: if isValidId(userId) && isStoreAdmin() && isValidStoreAdmin(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(userId) && isStoreAdmin();
+    }
+
+    match /store/{docId} {
+      allow get: if docId == 'profile' && (existing().isPublished == true || isStoreAdmin());
+      allow list: if false;
+      allow create: if docId == 'profile' &&
+        isStoreAdmin() &&
+        isValidStoreProfile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if docId == 'profile' &&
+        isStoreAdmin() &&
+        isValidStoreProfile(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'tagline', 'welcomeMessage', 'aboutHeading', 'aboutStory',
+          'pharmacyType', 'hospitalDepartment', 'hospitalNotes',
+          'logoUrl', 'brandPrimaryColor', 'brandAccentColor',
+          'address', 'city', 'state', 'pincode',
+          'phone', 'whatsapp', 'contactEmail', 'mapsUrl',
+          'licenceHolderName', 'openingHours', 'sectionsVisible',
+          'inventoryUpdateIntervalDays', 'services', 'isDemo',
+          'lastVerifiedAt', 'lastInventoryUpdatedAt',
+          'isPublished', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /storeSettings/{docId} {
+      allow get: if docId == 'general' && isStoreAdmin();
+      allow list: if false;
+      allow create: if docId == 'general' &&
+        isStoreAdmin() &&
+        isValidStoreSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if docId == 'general' &&
+        isStoreAdmin() &&
+        isValidStoreSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'customDomain', 'reminderIntervalDays', 'licenceExpiryWarnDays', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /licences/{licenceId} {
+      allow get: if isValidId(licenceId) && (
+        isStoreAdmin() || (existing().isPublished == true && isStorePublished())
+      );
+      allow list: if isStoreAdmin() || (resource.data.isPublished == true && isStorePublished());
+      allow create: if isValidId(licenceId) &&
+        isStoreAdmin() &&
+        isValidLicence(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(licenceId) &&
+        isStoreAdmin() &&
+        isValidLicence(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'licenceNumber', 'licenceType', 'holderName', 'premisesAddress',
+          'issuedDate', 'validUntil', 'hasDocument', 'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isValidId(licenceId) && isStoreAdmin();
+    }
+
+    match /licenceDocs/{licenceId} {
+      allow get: if isValidId(licenceId) && isStoreAdmin();
+      allow list: if isStoreAdmin();
+      allow create: if isValidId(licenceId) &&
+        isStoreAdmin() &&
+        isValidLicenceDoc(incoming(), licenceId) &&
+        incoming().uploadedAt == request.time;
+      allow update: if isValidId(licenceId) &&
+        isStoreAdmin() &&
+        isValidLicenceDoc(incoming(), licenceId) &&
+        incoming().uploadedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'fileName', 'storagePath', 'downloadUrl', 'contentType', 'sizeBytes', 'uploadedAt'
+        ]);
+      allow delete: if isValidId(licenceId) && isStoreAdmin();
+    }
+
+    match /pharmacists/{pharmacistId} {
+      allow get: if isValidId(pharmacistId) && (
+        isStoreAdmin() ||
+        (existing().isPublished == true && existing().isActive == true && existing().isVerified == true && isStorePublished())
+      );
+      allow list: if isStoreAdmin() ||
+        (resource.data.isPublished == true && resource.data.isActive == true && resource.data.isVerified == true && isStorePublished());
+      allow create: if isValidId(pharmacistId) &&
+        isStoreAdmin() &&
+        isValidPharmacist(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(pharmacistId) &&
+        isStoreAdmin() &&
+        isValidPharmacist(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'qualification', 'registrationNumber',
+          'registrationCouncil', 'photoUrl', 'photoStoragePath',
+          'isActive', 'isVerified', 'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isValidId(pharmacistId) && isStoreAdmin();
+    }
+
+    match /inventory/{itemId} {
+      allow get: if isValidId(itemId) && (
+        isStoreAdmin() || (existing().isPublished == true && isStorePublished())
+      );
+      allow list: if isStoreAdmin() || (resource.data.isPublished == true && isStorePublished());
+      allow create: if isValidId(itemId) &&
+        isStoreAdmin() &&
+        isValidInventoryItem(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) &&
+        isStoreAdmin() &&
+        isValidInventoryItem(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'brandName', 'genericName', 'category',
+          'availability', 'manufacturer', 'ptr', 'ptc', 'mrp',
+          'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isValidId(itemId) && isStoreAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isStoreAdmin();
+      allow list: if isStoreAdmin();
+      allow create: if isValidId(logId) &&
+        isStoreAdmin() &&
+        isValidAuditLog(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

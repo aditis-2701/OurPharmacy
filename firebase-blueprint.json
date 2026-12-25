@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "StoreAdmin": {
+      "title": "Store Administrator",
+      "description": "Authorized pharmacy owner or administrator account UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "StoreProfile": {
+      "title": "Pharmacy Store Profile",
+      "description": "Public storefront details and branding for this independent pharmacy (no private documents).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "welcomeMessage": { "type": "string", "maxLength": 600 },
+        "aboutHeading": { "type": "string", "maxLength": 160 },
+        "aboutStory": { "type": "string", "maxLength": 2000 },
+        "pharmacyType": { "type": "string", "enum": ["retail", "hospital"] },
+        "hospitalDepartment": { "type": "string", "maxLength": 160 },
+        "hospitalNotes": { "type": "string", "maxLength": 1000 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "brandPrimaryColor": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "brandAccentColor": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "mapsUrl": { "type": "string", "maxLength": 500 },
+        "licenceHolderName": { "type": "string", "maxLength": 140 },
+        "openingHours": { "type": "object" },
+        "sectionsVisible": { "type": "object" },
+        "inventoryUpdateIntervalDays": { "type": "integer" },
+        "lastVerifiedAt": { "type": "string", "format": "date-time" },
+        "lastInventoryUpdatedAt": { "type": "string", "format": "date-time" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "pharmacyType", "inventoryUpdateIntervalDays", "isPublished", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "Store Private Settings",
+      "description": "Private operational reminder intervals and domain config for QR code generation.",
+      "type": "object",
+      "properties": {
+        "customDomain": { "type": "string", "maxLength": 200 },
+        "reminderIntervalDays": { "type": "integer" },
+        "licenceExpiryWarnDays": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reminderIntervalDays", "licenceExpiryWarnDays", "updatedAt"]
+    },
+    "Licence": {
+      "title": "Drug Licence (Public Metadata)",
+      "description": "Publicly required drug licence details without exposing private scans.",
+      "type": "object",
+      "properties": {
+        "licenceNumber": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "licenceType": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "holderName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "premisesAddress": { "type": "string", "maxLength": 300 },
+        "issuedDate": { "type": "string", "maxLength": 20 },
+        "validUntil": { "type": "string", "maxLength": 20 },
+        "hasDocument": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["licenceNumber", "licenceType", "holderName", "hasDocument", "isPublished", "createdAt", "updatedAt"]
+    },
+    "LicenceDoc": {
+      "title": "Licence Document (Private)",
+      "description": "Private Firebase Storage reference for uploaded licence PDF or image scan.",
+      "type": "object",
+      "properties": {
+        "licenceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "contentType": { "type": "string", "maxLength": 100 },
+        "sizeBytes": { "type": "integer" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["licenceId", "fileName", "storagePath", "downloadUrl", "uploadedAt"]
+    },
+    "Pharmacist": {
+      "title": "Registered Pharmacist",
+      "description": "Pharmacist registration information, photo, and verification status.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "registrationNumber": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "registrationCouncil": { "type": "string", "maxLength": 160 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "photoStoragePath": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "registrationNumber", "isActive", "isVerified", "isPublished", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "Medicine Inventory Item",
+      "description": "Medicine availability entry with optional hospital pricing fields.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brandName": { "type": "string", "maxLength": 160 },
+        "genericName": { "type": "string", "maxLength": 220 },
+        "category": { "type": "string", "maxLength": 80 },
+        "availability": { "type": "string", "enum": ["available", "unavailable", "unverified"] },
+        "manufacturer": { "type": "string", "maxLength": 140 },
+        "ptr": { "type": "number" },
+        "ptc": { "type": "number" },
+        "mrp": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "brandName", "genericName", "category", "availability", "isPublished", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "Store Audit Log",
+      "description": "Append-only operational activity history for this pharmacy.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "summary", "actorUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storeAdmins/{userId}": { "schema": { "$ref": "#/entities/StoreAdmin" }, "description": "Authorized store owner and admin accounts" },
+    "/store/{docId}": { "schema": { "$ref": "#/entities/StoreProfile" }, "description": "Single pharmacy public storefront profile (doc: profile)" },
+    "/storeSettings/{docId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Private operational settings (doc: general)" },
+    "/licences/{licenceId}": { "schema": { "$ref": "#/entities/Licence" }, "description": "Public drug licence metadata" },
+    "/licenceDocs/{licenceId}": { "schema": { "$ref": "#/entities/LicenceDoc" }, "description": "Private uploaded licence scans" },
+    "/pharmacists/{pharmacistId}": { "schema": { "$ref": "#/entities/Pharmacist" }, "description": "Registered pharmacist records" },
+    "/inventory/{itemId}": { "schema": { "$ref": "#/entities/InventoryItem" }, "description": "Medicine availability directory" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Append-only store change history" }
+  }
+}
