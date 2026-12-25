@@ -527,7 +527,7 @@ export function PharmacyWebsite({ onAdminLogin, previewBundle, onExitPreview }: 
             <span>Drug Licence: {licences[0]?.licenceNumber || 'DEMO-UP-2026'} ({showDemoLabel ? 'DEMO' : 'Valid'})</span>
           </a>
           <a
-            href="#contact"
+            href="#qr-standee"
             className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#172D40] text-white hover:bg-[#0F1E2A] transition-colors cursor-pointer"
           >
             <QrCode className="w-4 h-4 text-[#B8D9D5]" />
@@ -1424,7 +1424,7 @@ export function PharmacyWebsite({ onAdminLogin, previewBundle, onExitPreview }: 
                 </div>
               </div>
 
-              <div className="lg:col-span-4 rounded-3xl overflow-hidden border border-[#172D40]/12 bg-[#DCE8F0] flex flex-col">
+              <div id="qr-standee" className="scroll-mt-28 lg:col-span-4 rounded-3xl overflow-hidden border border-[#172D40]/12 bg-[#DCE8F0] flex flex-col">
                 <div className="h-[260px] lg:flex-1 w-full">
                   <LazyBlenderStage
                     scene="qr"
