@@ -10,12 +10,12 @@ export const SITE_CONFIG = {
     import.meta.env.VITE_PHARMACY_TYPE === 'hospital' ? ('hospital' as const) : ('retail' as const),
   /** Primary approved color tokens matching the OurPharma design system. */
   colors: {
-    primary: '#114B38',
-    primaryDeep: '#0B3527',
-    fresh: '#8DBD42',
-    cream: '#FDF2E4',
-    orange: '#F8BC4A',
-    coral: '#F38A70',
+    primary: '#172D40',
+    primaryDeep: '#0F1E2A',
+    fresh: '#287C78',
+    cream: '#F6F5F0',
+    mint: '#B8D9D5',
+    powder: '#DCE8F0',
     white: '#FFFFFF',
   },
 } as const;

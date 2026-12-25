@@ -262,7 +262,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
     const counts = { available: 0, unavailable: 0, unverified: 0 };
     for (const item of inventory) counts[item.availability] += 1;
     return [
-      { name: 'Available', count: counts.available, fill: '#114B38' },
+      { name: 'Available', count: counts.available, fill: '#172D40' },
       { name: 'Unavailable', count: counts.unavailable, fill: '#F38A70' },
       { name: 'Unverified', count: counts.unverified, fill: '#F8BC4A' },
     ];
@@ -272,16 +272,16 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
 
   if (error || !profile || !settings) {
     return (
-      <div className="min-h-screen bg-[#FDF2E4] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white border border-[#114B38]/12 rounded-2xl p-8 text-center">
+      <div className="min-h-screen bg-[#F6F5F0] flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white border border-[#172D40]/12 rounded-2xl p-8 text-center">
           <AlertTriangle className="w-10 h-10 text-[#8F2D1D] mx-auto mb-3" />
-          <h1 className="font-display text-2xl font-bold text-[#114B38] mb-2">Dashboard Unavailable</h1>
-          <p className="text-sm text-[#4A6058] mb-6">{error || 'Store data could not be loaded.'}</p>
+          <h1 className="font-display text-2xl font-bold text-[#172D40] mb-2">Dashboard Unavailable</h1>
+          <p className="text-sm text-[#71808A] mb-6">{error || 'Store data could not be loaded.'}</p>
           <div className="flex justify-center gap-3">
-            <button type="button" onClick={onBackToWebsite} className="px-4 py-2 rounded-lg bg-[#114B38] text-white text-sm font-semibold cursor-pointer">
+            <button type="button" onClick={onBackToWebsite} className="px-4 py-2 rounded-lg bg-[#172D40] text-white text-sm font-semibold cursor-pointer">
               Back to Website
             </button>
-            <button type="button" onClick={() => void refresh()} className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-sm font-semibold cursor-pointer">
+            <button type="button" onClick={() => void refresh()} className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-sm font-semibold cursor-pointer">
               Retry
             </button>
           </div>
@@ -321,10 +321,10 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
   const publishedLicences = licences.filter((l) => l.isPublished).length;
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#114B38] text-white">
+    <div className="flex flex-col h-full bg-[#172D40] text-white">
       <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
-          <BrandMark className="w-7 h-7 shrink-0" color="#FFFFFF" accent="#8DBD42" />
+          <BrandMark className="w-7 h-7 shrink-0" color="#FFFFFF" accent="#287C78" />
           <div className="min-w-0">
             <p className="font-display text-base font-bold leading-tight truncate">{profile.name}</p>
             <p className="text-[11px] text-white/65 truncate">Owner Dashboard</p>
@@ -353,7 +353,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                 {item.label}
               </span>
               {item.badge ? (
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F8BC4A] text-[#172B24] tabular-nums">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F8BC4A] text-[#243746] tabular-nums">
                   {item.badge}
                 </span>
               ) : null}
@@ -380,7 +380,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
   );
 
   return (
-    <div className="min-h-screen bg-[#FDF2E4] flex">
+    <div className="min-h-screen bg-[#F6F5F0] flex">
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{sidebarContent}</aside>
 
       {drawerOpen && (
@@ -391,20 +391,20 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-[#FDF2E4]/95 backdrop-blur-sm border-b border-[#114B38]/10 px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-[#F6F5F0]/95 backdrop-blur-sm border-b border-[#172D40]/10 px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-[#114B38]/15 text-[#114B38] cursor-pointer"
+              className="lg:hidden p-2 rounded-lg border border-[#172D40]/15 text-[#172D40] cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="w-4 h-4" />
             </button>
-            <p className="text-xs font-semibold text-[#4A6058] truncate">
+            <p className="text-xs font-semibold text-[#71808A] truncate">
               {profile.pharmacyType === 'hospital' ? 'Hospital Pharmacy' : 'Retail Pharmacy'}
               <span aria-hidden="true"> / </span>
-              <span className="text-[#114B38]">{navItems.find((n) => n.key === activeTab)?.label}</span>
+              <span className="text-[#172D40]">{navItems.find((n) => n.key === activeTab)?.label}</span>
             </p>
           </div>
 
@@ -412,7 +412,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
             <button
               type="button"
               onClick={() => void refresh()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#114B38]/18 bg-white text-xs font-semibold text-[#114B38] hover:bg-[#FDF2E4] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#172D40]/18 bg-white text-xs font-semibold text-[#172D40] hover:bg-[#F6F5F0] cursor-pointer"
               title="Refresh from Cloud Firestore"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -421,7 +421,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
             <button
               type="button"
               onClick={() => setPreviewing(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] whitespace-nowrap cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               Preview Website
@@ -434,21 +434,21 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <h1 className="font-display text-3xl font-bold text-[#114B38]">Dashboard Overview</h1>
-                  <p className="text-sm text-[#4A6058]">
+                  <h1 className="font-display text-3xl font-bold text-[#172D40]">Dashboard Overview</h1>
+                  <p className="text-sm text-[#71808A]">
                     Manage {profile.name} — all updates save directly to Firebase Firestore &amp; Storage.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white border border-[#114B38]/12 rounded-2xl p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div className="bg-white border border-[#172D40]/12 rounded-2xl p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <Database className="w-5 h-5 text-[#114B38] shrink-0 mt-0.5" />
+                  <Database className="w-5 h-5 text-[#172D40] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-display text-base font-bold text-[#114B38]">
+                    <p className="font-display text-base font-bold text-[#172D40]">
                       Demonstration Controls
                     </p>
-                    <p className="text-xs text-[#4A6058] mt-0.5 max-w-xl">
+                    <p className="text-xs text-[#71808A] mt-0.5 max-w-xl">
                       Reset Firebase to the sample OurPharma Lucknow demo dataset (28 medicines, 7 categories, demo-only licences &amp; pharmacist) or clear all demo records before delivering to a paying pharmacy.
                     </p>
                   </div>
@@ -458,7 +458,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                     type="button"
                     disabled={seeding !== null}
                     onClick={() => setConfirmAction('retail')}
-                    className="px-4 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {seeding === 'retail' ? 'Resetting…' : 'Reset Retail Demo'}
                   </button>
@@ -466,7 +466,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                     type="button"
                     disabled={seeding !== null}
                     onClick={() => setConfirmAction('hospital')}
-                    className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-[#114B38] text-xs font-bold hover:bg-[#FDF2E4] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-[#172D40] text-xs font-bold hover:bg-[#F6F5F0] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {seeding === 'hospital' ? 'Resetting…' : 'Load Hospital Demo'}
                   </button>
@@ -483,33 +483,33 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white border border-[#114B38]/12 rounded-xl p-5">
-                  <p className="text-xs font-semibold text-[#4A6058]">Profile Completion</p>
-                  <p className="font-display text-2xl font-bold text-[#114B38] mt-1 tabular-nums">{completion.percent}%</p>
-                  <div className="h-1.5 bg-[#FDF2E4] rounded-full mt-3 overflow-hidden">
-                    <div className="h-full bg-[#8DBD42] rounded-full transition-all" style={{ width: `${completion.percent}%` }} />
+                <div className="bg-white border border-[#172D40]/12 rounded-xl p-5">
+                  <p className="text-xs font-semibold text-[#71808A]">Profile Completion</p>
+                  <p className="font-display text-2xl font-bold text-[#172D40] mt-1 tabular-nums">{completion.percent}%</p>
+                  <div className="h-1.5 bg-[#F6F5F0] rounded-full mt-3 overflow-hidden">
+                    <div className="h-full bg-[#287C78] rounded-full transition-all" style={{ width: `${completion.percent}%` }} />
                   </div>
                 </div>
-                <div className="bg-white border border-[#114B38]/12 rounded-xl p-5">
-                  <p className="text-xs font-semibold text-[#4A6058]">Website Status</p>
-                  <p className="font-display text-2xl font-bold text-[#114B38] mt-1">
+                <div className="bg-white border border-[#172D40]/12 rounded-xl p-5">
+                  <p className="text-xs font-semibold text-[#71808A]">Website Status</p>
+                  <p className="font-display text-2xl font-bold text-[#172D40] mt-1">
                     {profile.isPublished ? 'Published' : 'Draft'}
                   </p>
-                  <p className="text-xs text-[#4A6058] mt-2">
+                  <p className="text-xs text-[#71808A] mt-2">
                     {profile.isPublished ? 'Visible to visitors' : 'Hidden until published'}
                   </p>
                 </div>
-                <div className="bg-white border border-[#114B38]/12 rounded-xl p-5">
-                  <p className="text-xs font-semibold text-[#4A6058]">Licences &amp; Pharmacist</p>
-                  <p className="font-display text-2xl font-bold text-[#114B38] mt-1 tabular-nums">
+                <div className="bg-white border border-[#172D40]/12 rounded-xl p-5">
+                  <p className="text-xs font-semibold text-[#71808A]">Licences &amp; Pharmacist</p>
+                  <p className="font-display text-2xl font-bold text-[#172D40] mt-1 tabular-nums">
                     {publishedLicences} / {verifiedPharmacists}
                   </p>
-                  <p className="text-xs text-[#4A6058] mt-2">Published licences / Verified</p>
+                  <p className="text-xs text-[#71808A] mt-2">Published licences / Verified</p>
                 </div>
-                <div className="bg-white border border-[#114B38]/12 rounded-xl p-5">
-                  <p className="text-xs font-semibold text-[#4A6058]">Listed Medicines</p>
-                  <p className="font-display text-2xl font-bold text-[#114B38] mt-1 tabular-nums">{inventory.length}</p>
-                  <p className="text-xs text-[#4A6058] mt-2 tabular-nums">
+                <div className="bg-white border border-[#172D40]/12 rounded-xl p-5">
+                  <p className="text-xs font-semibold text-[#71808A]">Listed Medicines</p>
+                  <p className="font-display text-2xl font-bold text-[#172D40] mt-1 tabular-nums">{inventory.length}</p>
+                  <p className="text-xs text-[#71808A] mt-2 tabular-nums">
                     {inventory.length === 0
                       ? 'Add medicines to begin'
                       : freshness.isStale
@@ -522,27 +522,27 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 bg-white border border-[#114B38]/12 rounded-2xl p-6">
+                <div className="lg:col-span-7 bg-white border border-[#172D40]/12 rounded-2xl p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="font-display text-lg font-bold text-[#114B38]">Reminders &amp; Action Items</h2>
-                    <span className="text-xs text-[#4A6058] tabular-nums">{reminders.length} open</span>
+                    <h2 className="font-display text-lg font-bold text-[#172D40]">Reminders &amp; Action Items</h2>
+                    <span className="text-xs text-[#71808A] tabular-nums">{reminders.length} open</span>
                   </div>
                   {reminders.length === 0 ? (
-                    <div className="py-8 text-center text-sm text-[#4A6058]">
-                      <CheckCircle2 className="w-7 h-7 text-[#6F992E] mx-auto mb-2" />
+                    <div className="py-8 text-center text-sm text-[#71808A]">
+                      <CheckCircle2 className="w-7 h-7 text-[#287C78] mx-auto mb-2" />
                       Everything is up to date!
                     </div>
                   ) : (
-                    <div className="divide-y divide-[#114B38]/8">
+                    <div className="divide-y divide-[#172D40]/8">
                       {reminders.map((r) => (
                         <div key={r.id} className="py-3.5 flex items-start justify-between gap-3">
                           <div>
-                            <p className={`text-sm font-bold ${r.severity === 'urgent' ? 'text-[#8F2D1D]' : r.severity === 'warn' ? 'text-[#8A5A00]' : 'text-[#114B38]'}`}>
+                            <p className={`text-sm font-bold ${r.severity === 'urgent' ? 'text-[#8F2D1D]' : r.severity === 'warn' ? 'text-[#8A5A00]' : 'text-[#172D40]'}`}>
                               {r.title}
                             </p>
-                            <p className="text-xs text-[#4A6058] mt-0.5">{r.detail}</p>
+                            <p className="text-xs text-[#71808A] mt-0.5">{r.detail}</p>
                           </div>
-                          <button type="button" onClick={() => setActiveTab(r.actionTab)} className="text-xs font-bold text-[#114B38] underline whitespace-nowrap shrink-0 cursor-pointer">
+                          <button type="button" onClick={() => setActiveTab(r.actionTab)} className="text-xs font-bold text-[#172D40] underline whitespace-nowrap shrink-0 cursor-pointer">
                             Open
                           </button>
                         </div>
@@ -551,20 +551,20 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                   )}
                 </div>
 
-                <div className="lg:col-span-5 bg-white border border-[#114B38]/12 rounded-2xl p-6">
-                  <h2 className="font-display text-lg font-bold text-[#114B38] mb-1">Inventory Breakdown</h2>
-                  <p className="text-xs text-[#4A6058] mb-4">Last update: {formatDateTime(profile.lastInventoryUpdatedAt)}</p>
+                <div className="lg:col-span-5 bg-white border border-[#172D40]/12 rounded-2xl p-6">
+                  <h2 className="font-display text-lg font-bold text-[#172D40] mb-1">Inventory Breakdown</h2>
+                  <p className="text-xs text-[#71808A] mb-4">Last update: {formatDateTime(profile.lastInventoryUpdatedAt)}</p>
                   {inventory.length === 0 ? (
-                    <div className="h-44 flex flex-col items-center justify-center text-center text-xs text-[#4A6058]">
-                      <Pill className="w-6 h-6 text-[#114B38]/30 mb-2" />
+                    <div className="h-44 flex flex-col items-center justify-center text-center text-xs text-[#71808A]">
+                      <Pill className="w-6 h-6 text-[#172D40]/30 mb-2" />
                       No medicines added yet.
                     </div>
                   ) : (
                     <div className="h-48 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={inventoryChartData} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
-                          <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#4A6058' }} axisLine={false} tickLine={false} />
-                          <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#4A6058' }} axisLine={false} tickLine={false} />
+                          <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#71808A' }} axisLine={false} tickLine={false} />
+                          <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#71808A' }} axisLine={false} tickLine={false} />
                           <Tooltip cursor={{ fill: 'rgba(17,75,56,0.06)' }} />
                           <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                             {inventoryChartData.map((entry, idx) => (
@@ -578,36 +578,36 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                 </div>
               </div>
 
-              <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6">
+              <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-[#114B38]">Quick Inventory Update</h2>
-                    <p className="text-xs text-[#4A6058]">
+                    <h2 className="font-display text-lg font-bold text-[#172D40]">Quick Inventory Update</h2>
+                    <p className="text-xs text-[#71808A]">
                       Toggle availability right here — changes update the public directory immediately via Firebase.
                     </p>
                   </div>
                   <div className="relative sm:w-64">
-                    <Search className="w-3.5 h-3.5 text-[#4A6058] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-[#71808A] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="search"
                       value={quickQuery}
                       onChange={(e) => setQuickQuery(e.target.value)}
                       placeholder="Find medicine…"
-                      className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-[#114B38]/18 bg-[#FDF2E4]/35 focus:outline-none focus:border-[#114B38]"
+                      className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-[#172D40]/18 bg-[#F6F5F0]/35 focus:outline-none focus:border-[#172D40]"
                     />
                   </div>
                 </div>
                 {quickFiltered.length === 0 ? (
-                  <p className="text-xs text-[#4A6058] py-4">No medicines match. Use the Medicines tab or load demo data.</p>
+                  <p className="text-xs text-[#71808A] py-4">No medicines match. Use the Medicines tab or load demo data.</p>
                 ) : (
-                  <div className="divide-y divide-[#114B38]/8">
+                  <div className="divide-y divide-[#172D40]/8">
                     {quickFiltered.map((item) => (
                       <div key={item.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-sm font-bold text-[#114B38] truncate">{item.name}</p>
-                          <p className="text-xs text-[#4A6058] truncate">{item.category} · {item.genericName}</p>
+                          <p className="text-sm font-bold text-[#172D40] truncate">{item.name}</p>
+                          <p className="text-xs text-[#71808A] truncate">{item.category} · {item.genericName}</p>
                         </div>
-                        <div className="inline-flex items-center gap-1 p-1 bg-[#FDF2E4] rounded-lg shrink-0">
+                        <div className="inline-flex items-center gap-1 p-1 bg-[#F6F5F0] rounded-lg shrink-0">
                           {(['available', 'unavailable', 'unverified'] as const).map((status) => (
                             <button
                               key={status}
@@ -617,11 +617,11 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                               className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer capitalize ${
                                 item.availability === status
                                   ? status === 'available'
-                                    ? 'bg-[#114B38] text-white'
+                                    ? 'bg-[#172D40] text-white'
                                     : status === 'unavailable'
                                     ? 'bg-[#F38A70] text-white'
-                                    : 'bg-[#F8BC4A] text-[#172B24]'
-                                  : 'text-[#4A6058] hover:text-[#114B38]'
+                                    : 'bg-[#F8BC4A] text-[#243746]'
+                                  : 'text-[#71808A] hover:text-[#172D40]'
                               }`}
                             >
                               {status === 'unverified' ? 'Pending' : status}
@@ -647,28 +647,28 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                       key={q.label}
                       type="button"
                       onClick={() => setActiveTab(q.tab)}
-                      className="flex items-center gap-2.5 p-4 bg-white border border-[#114B38]/12 hover:border-[#114B38]/35 rounded-xl text-sm font-bold text-[#114B38] cursor-pointer"
+                      className="flex items-center gap-2.5 p-4 bg-white border border-[#172D40]/12 hover:border-[#172D40]/35 rounded-xl text-sm font-bold text-[#172D40] cursor-pointer"
                     >
-                      <Icon className="w-4 h-4 text-[#6F992E]" />
+                      <Icon className="w-4 h-4 text-[#287C78]" />
                       {q.label}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6">
+              <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <Clock className="w-4 h-4 text-[#114B38]" />
-                  <h2 className="font-display text-lg font-bold text-[#114B38]">Recent Activity</h2>
+                  <Clock className="w-4 h-4 text-[#172D40]" />
+                  <h2 className="font-display text-lg font-bold text-[#172D40]">Recent Activity</h2>
                 </div>
                 {auditLogs.length === 0 ? (
-                  <p className="text-sm text-[#4A6058]">No changes logged yet.</p>
+                  <p className="text-sm text-[#71808A]">No changes logged yet.</p>
                 ) : (
-                  <div className="divide-y divide-[#114B38]/8">
+                  <div className="divide-y divide-[#172D40]/8">
                     {auditLogs.slice(0, 8).map((log) => (
                       <div key={log.id} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-                        <span className="font-semibold text-[#172B24]">{log.summary}</span>
-                        <span className="font-mono text-[#4A6058] tabular-nums">{formatDateTime(log.createdAt)}</span>
+                        <span className="font-semibold text-[#243746]">{log.summary}</span>
+                        <span className="font-mono text-[#71808A] tabular-nums">{formatDateTime(log.createdAt)}</span>
                       </div>
                     ))}
                   </div>
@@ -699,20 +699,20 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
           )}
           {activeTab === 'alerts' && (
             <div className="space-y-4">
-              <h2 className="font-display text-2xl font-bold text-[#114B38]">Reminders</h2>
+              <h2 className="font-display text-2xl font-bold text-[#172D40]">Reminders</h2>
               {reminders.length === 0 ? (
-                <div className="bg-white border border-[#114B38]/12 rounded-2xl p-10 text-center text-sm text-[#4A6058]">
+                <div className="bg-white border border-[#172D40]/12 rounded-2xl p-10 text-center text-sm text-[#71808A]">
                   No pending reminders.
                 </div>
               ) : (
                 <div className="space-y-3">
                   {reminders.map((r) => (
-                    <div key={r.id} className="bg-white border border-[#114B38]/12 rounded-xl p-5 flex items-center justify-between gap-4">
+                    <div key={r.id} className="bg-white border border-[#172D40]/12 rounded-xl p-5 flex items-center justify-between gap-4">
                       <div>
-                        <p className="font-bold text-[#114B38] text-sm">{r.title}</p>
-                        <p className="text-xs text-[#4A6058] mt-1">{r.detail}</p>
+                        <p className="font-bold text-[#172D40] text-sm">{r.title}</p>
+                        <p className="text-xs text-[#71808A] mt-1">{r.detail}</p>
                       </div>
-                      <button type="button" onClick={() => setActiveTab(r.actionTab)} className="px-4 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold shrink-0 cursor-pointer">
+                      <button type="button" onClick={() => setActiveTab(r.actionTab)} className="px-4 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold shrink-0 cursor-pointer">
                         Review
                       </button>
                     </div>
@@ -733,23 +733,23 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setConfirmAction(null)}
-              className="absolute inset-0 bg-[#0B3527]/45"
+              className="absolute inset-0 bg-[#0F1E2A]/45"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="relative max-w-md w-full bg-white border border-[#114B38]/12 rounded-2xl p-6 sm:p-7"
+              className="relative max-w-md w-full bg-white border border-[#172D40]/12 rounded-2xl p-6 sm:p-7"
               role="alertdialog"
               aria-modal="true"
             >
-              <h3 className="font-display text-2xl font-bold text-[#114B38]">
+              <h3 className="font-display text-2xl font-bold text-[#172D40]">
                 {confirmAction === 'clear'
                   ? 'Clear all demo data?'
                   : `Load ${confirmAction === 'hospital' ? 'Hospital' : 'Retail'} demo dataset?`}
               </h3>
-              <p className="text-sm text-[#4A6058] mt-2 leading-relaxed">
+              <p className="text-sm text-[#71808A] mt-2 leading-relaxed">
                 {confirmAction === 'clear'
                   ? 'This deletes all current licences, pharmacists, and medicine entries in Firebase and sets the website back to unpublished draft mode so you can enter verified client details.'
                   : 'This replaces the current profile, licences, pharmacists, and medicine list in Firebase with clearly marked sample demonstration data.'}
@@ -758,7 +758,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                 <button
                   type="button"
                   onClick={() => setConfirmAction(null)}
-                  className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-xs font-bold text-[#114B38] hover:bg-[#FDF2E4] cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-xs font-bold text-[#172D40] hover:bg-[#F6F5F0] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -766,7 +766,7 @@ export function AdminDashboard({ onBackToWebsite }: Props) {
                   type="button"
                   onClick={() => void executeConfirmAction()}
                   className={`px-4 py-2 rounded-lg text-xs font-bold text-white cursor-pointer ${
-                    confirmAction === 'clear' ? 'bg-[#8F2D1D] hover:opacity-90' : 'bg-[#114B38] hover:bg-[#0B3527]'
+                    confirmAction === 'clear' ? 'bg-[#8F2D1D] hover:opacity-90' : 'bg-[#172D40] hover:bg-[#0F1E2A]'
                   }`}
                 >
                   {confirmAction === 'clear' ? 'Yes, clear demo data' : 'Yes, load demo data'}

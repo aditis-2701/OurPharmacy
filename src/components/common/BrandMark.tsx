@@ -1,7 +1,7 @@
 export function BrandMark({
   className = 'w-7 h-7',
-  color = '#114B38',
-  accent = '#8DBD42',
+  color = '#172D40',
+  accent = '#287C78',
 }: {
   className?: string;
   color?: string;

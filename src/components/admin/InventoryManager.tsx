@@ -234,8 +234,8 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#114B38]">Medicine Inventory</h2>
-          <p className="text-xs text-[#4A6058] tabular-nums">
+          <h2 className="font-display text-2xl font-bold text-[#172D40]">Medicine Inventory</h2>
+          <p className="text-xs text-[#71808A] tabular-nums">
             {inventory.length} medicines listed · Last updated: {formatDateTime(profile.lastInventoryUpdatedAt)}
           </p>
         </div>
@@ -243,7 +243,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
           <button
             type="button"
             onClick={handleConfirmStockReview}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#8DBD42] bg-[#8DBD42]/15 text-xs font-bold text-[#114B38] hover:bg-[#8DBD42]/25 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#287C78] bg-[#287C78]/15 text-xs font-bold text-[#172D40] hover:bg-[#287C78]/25 cursor-pointer"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             Confirm Stock Current
@@ -251,7 +251,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
           <button
             type="button"
             onClick={() => { resetForm(); setShowForm(true); setTab('list'); }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Medicine
@@ -272,7 +272,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
         </div>
       )}
 
-      <div className="inline-flex items-center gap-1 p-1 bg-white border border-[#114B38]/12 rounded-xl">
+      <div className="inline-flex items-center gap-1 p-1 bg-white border border-[#172D40]/12 rounded-xl">
         {(
           [
             ['list', `Directory (${inventory.length})`],
@@ -285,7 +285,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
             type="button"
             onClick={() => setTab(id)}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === id ? 'bg-[#114B38] text-white' : 'text-[#4A6058] hover:text-[#114B38]'
+              tab === id ? 'bg-[#172D40] text-white' : 'text-[#71808A] hover:text-[#172D40]'
             }`}
           >
             {label}
@@ -296,33 +296,33 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
       {tab === 'list' && (
         <div className="space-y-4">
           {showForm && (
-            <form onSubmit={handleSaveManual} className="bg-white border border-[#114B38]/20 rounded-2xl p-6 space-y-4">
+            <form onSubmit={handleSaveManual} className="bg-white border border-[#172D40]/20 rounded-2xl p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-lg font-bold text-[#114B38]">{editingId ? 'Edit Medicine' : 'Manual Entry'}</h3>
-                <button type="button" onClick={resetForm} className="text-[#4A6058] cursor-pointer"><X className="w-4 h-4" /></button>
+                <h3 className="font-display text-lg font-bold text-[#172D40]">{editingId ? 'Edit Medicine' : 'Manual Entry'}</h3>
+                <button type="button" onClick={resetForm} className="text-[#71808A] cursor-pointer"><X className="w-4 h-4" /></button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <label className="block">
-                  <span className="text-xs font-bold text-[#114B38]">Medicine Name *</span>
-                  <input type="text" required maxLength={160} value={name} onChange={(e) => setName(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#114B38]/18" />
+                  <span className="text-xs font-bold text-[#172D40]">Medicine Name *</span>
+                  <input type="text" required maxLength={160} value={name} onChange={(e) => setName(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#172D40]/18" />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-bold text-[#114B38]">Brand Name</span>
-                  <input type="text" maxLength={160} value={brandName} onChange={(e) => setBrandName(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#114B38]/18" />
+                  <span className="text-xs font-bold text-[#172D40]">Brand Name</span>
+                  <input type="text" maxLength={160} value={brandName} onChange={(e) => setBrandName(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#172D40]/18" />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-bold text-[#114B38]">Generic / Salt Name</span>
-                  <input type="text" maxLength={220} value={genericName} onChange={(e) => setGenericName(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#114B38]/18" />
+                  <span className="text-xs font-bold text-[#172D40]">Generic / Salt Name</span>
+                  <input type="text" maxLength={220} value={genericName} onChange={(e) => setGenericName(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#172D40]/18" />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-bold text-[#114B38]">Category</span>
-                  <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#114B38]/18 bg-white">
+                  <span className="text-xs font-bold text-[#172D40]">Category</span>
+                  <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#172D40]/18 bg-white">
                     {MEDICINE_CATEGORIES.map((c) => (<option key={c} value={c}>{c}</option>))}
                   </select>
                 </label>
                 <label className="block">
-                  <span className="text-xs font-bold text-[#114B38]">Availability Status</span>
-                  <select value={availability} onChange={(e) => setAvailability(e.target.value as AvailabilityStatus)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#114B38]/18 bg-white">
+                  <span className="text-xs font-bold text-[#172D40]">Availability Status</span>
+                  <select value={availability} onChange={(e) => setAvailability(e.target.value as AvailabilityStatus)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#172D40]/18 bg-white">
                     <option value="available">Available</option>
                     <option value="unavailable">Unavailable</option>
                     <option value="unverified">Not recently verified</option>
@@ -330,37 +330,37 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                 </label>
                 {isHospital && (
                   <label className="block">
-                    <span className="text-xs font-bold text-[#114B38]">Manufacturer</span>
-                    <input type="text" maxLength={140} value={manufacturer} onChange={(e) => setManufacturer(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#114B38]/18" />
+                    <span className="text-xs font-bold text-[#172D40]">Manufacturer</span>
+                    <input type="text" maxLength={140} value={manufacturer} onChange={(e) => setManufacturer(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm rounded-lg border border-[#172D40]/18" />
                   </label>
                 )}
               </div>
 
               {isHospital && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#114B38]/10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#172D40]/10">
                   <label className="block">
-                    <span className="text-xs font-bold text-[#114B38]">PTR (₹)</span>
-                    <input type="number" min="0" step="0.01" value={ptr} onChange={(e) => setPtr(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[#114B38]/18" />
+                    <span className="text-xs font-bold text-[#172D40]">PTR (₹)</span>
+                    <input type="number" min="0" step="0.01" value={ptr} onChange={(e) => setPtr(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[#172D40]/18" />
                   </label>
                   <label className="block">
-                    <span className="text-xs font-bold text-[#114B38]">PTC (₹)</span>
-                    <input type="number" min="0" step="0.01" value={ptc} onChange={(e) => setPtc(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[#114B38]/18" />
+                    <span className="text-xs font-bold text-[#172D40]">PTC (₹)</span>
+                    <input type="number" min="0" step="0.01" value={ptc} onChange={(e) => setPtc(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[#172D40]/18" />
                   </label>
                   <label className="block">
-                    <span className="text-xs font-bold text-[#114B38]">MRP (₹)</span>
-                    <input type="number" min="0" step="0.01" value={mrp} onChange={(e) => setMrp(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[#114B38]/18" />
+                    <span className="text-xs font-bold text-[#172D40]">MRP (₹)</span>
+                    <input type="number" min="0" step="0.01" value={mrp} onChange={(e) => setMrp(e.target.value)} className="mt-1.5 w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[#172D40]/18" />
                   </label>
                 </div>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
-                  <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="w-4 h-4 accent-[#114B38]" />
+                  <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="w-4 h-4 accent-[#172D40]" />
                   Visible on public website
                 </label>
                 <div className="flex gap-2">
-                  <button type="button" onClick={resetForm} className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold cursor-pointer">Cancel</button>
-                  <button type="submit" disabled={saving} className="px-5 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] disabled:opacity-60 cursor-pointer">
+                  <button type="button" onClick={resetForm} className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold cursor-pointer">Cancel</button>
+                  <button type="submit" disabled={saving} className="px-5 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] disabled:opacity-60 cursor-pointer">
                     {saving ? 'Saving…' : 'Save Medicine'}
                   </button>
                 </div>
@@ -369,20 +369,20 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
           )}
 
           <div className="relative max-w-md">
-            <Search className="w-4 h-4 text-[#4A6058] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#71808A] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search medicines…"
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#114B38]/15 bg-white"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#172D40]/15 bg-white"
             />
           </div>
 
-          <div className="bg-white border border-[#114B38]/12 rounded-xl overflow-hidden">
+          <div className="bg-white border border-[#172D40]/12 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left border-collapse">
-                <thead className="bg-[#FDF2E4]/80 border-b border-[#114B38]/10 text-xs font-bold text-[#114B38]">
+                <thead className="bg-[#F6F5F0]/80 border-b border-[#172D40]/10 text-xs font-bold text-[#172D40]">
                   <tr>
                     <th className="py-3 px-4">Medicine</th>
                     <th className="py-3 px-4">Generic / Salt</th>
@@ -398,22 +398,22 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#114B38]/8">
+                <tbody className="divide-y divide-[#172D40]/8">
                   {filtered.length === 0 ? (
                     <tr>
-                      <td colSpan={isHospital ? 8 : 5} className="py-10 text-center text-sm text-[#4A6058]">
+                      <td colSpan={isHospital ? 8 : 5} className="py-10 text-center text-sm text-[#71808A]">
                         {inventory.length === 0 ? 'No medicines listed yet. Add manually or upload a CSV / Excel file.' : 'No medicines match your search.'}
                       </td>
                     </tr>
                   ) : (
                     filtered.map((item) => (
-                      <tr key={item.id} className="hover:bg-[#FDF2E4]/35">
+                      <tr key={item.id} className="hover:bg-[#F6F5F0]/35">
                         <td className="py-2.5 px-4">
-                          <p className="font-bold text-[#114B38]">{item.name}</p>
-                          <p className="text-xs text-[#4A6058]">{item.brandName}</p>
+                          <p className="font-bold text-[#172D40]">{item.name}</p>
+                          <p className="text-xs text-[#71808A]">{item.brandName}</p>
                         </td>
-                        <td className="py-2.5 px-4 text-xs text-[#4A6058]">{item.genericName || '—'}</td>
-                        <td className="py-2.5 px-4 text-xs text-[#4A6058]">{item.category}</td>
+                        <td className="py-2.5 px-4 text-xs text-[#71808A]">{item.genericName || '—'}</td>
+                        <td className="py-2.5 px-4 text-xs text-[#71808A]">{item.category}</td>
                         {isHospital && (
                           <>
                             <td className="py-2.5 px-4 text-right font-mono text-xs tabular-nums">{formatCurrencyINR(item.ptr)}</td>
@@ -425,7 +425,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                           {item.availability === 'available' ? 'Available' : item.availability === 'unavailable' ? 'Unavailable' : 'Unverified'}
                         </td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">
-                          <button type="button" onClick={() => openEdit(item)} className="p-1.5 text-[#4A6058] hover:text-[#114B38] cursor-pointer" aria-label="Edit medicine">
+                          <button type="button" onClick={() => openEdit(item)} className="p-1.5 text-[#71808A] hover:text-[#172D40] cursor-pointer" aria-label="Edit medicine">
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
                           <button
@@ -456,18 +456,18 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
       )}
 
       {tab === 'import' && (
-        <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-6">
+        <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="font-display text-xl font-bold text-[#114B38]">Bulk CSV / Excel Upload</h3>
-              <p className="text-xs text-[#4A6058] mt-1">Preview, map columns, catch duplicates, and validate errors before publishing.</p>
+              <h3 className="font-display text-xl font-bold text-[#172D40]">Bulk CSV / Excel Upload</h3>
+              <p className="text-xs text-[#71808A] mt-1">Preview, map columns, catch duplicates, and validate errors before publishing.</p>
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => downloadSampleTemplate(profile.pharmacyType)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold text-[#114B38] hover:bg-[#FDF2E4] cursor-pointer">
+              <button type="button" onClick={() => downloadSampleTemplate(profile.pharmacyType)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold text-[#172D40] hover:bg-[#F6F5F0] cursor-pointer">
                 <Download className="w-3.5 h-3.5" /> Download Template
               </button>
               <input ref={fileRef} type="file" accept=".csv,.xlsx,.xls" onChange={handleFilePick} className="hidden" />
-              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] cursor-pointer">
+              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] cursor-pointer">
                 <Upload className="w-3.5 h-3.5" /> Select CSV / Excel
               </button>
             </div>
@@ -475,7 +475,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
 
           {rawRows.length > 0 && (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-3 pt-4 border-t border-[#114B38]/10">
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3 pt-4 border-t border-[#172D40]/10">
                 {(
                   [
                     ['name', 'Medicine Name *'],
@@ -489,8 +489,8 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                   ] as Array<[keyof ColumnMapping, string]>
                 ).map(([key, label]) => (
                   <label key={key} className="block">
-                    <span className="text-[11px] font-bold text-[#114B38]">{label}</span>
-                    <select value={mapping[key]} onChange={(e) => setMapping((prev) => ({ ...prev, [key]: e.target.value }))} className="mt-1 w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#114B38]/18 bg-white">
+                    <span className="text-[11px] font-bold text-[#172D40]">{label}</span>
+                    <select value={mapping[key]} onChange={(e) => setMapping((prev) => ({ ...prev, [key]: e.target.value }))} className="mt-1 w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#172D40]/18 bg-white">
                       <option value="">— Ignore —</option>
                       {headers.map((h) => (<option key={h} value={h}>{h}</option>))}
                     </select>
@@ -498,27 +498,27 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 text-xs bg-[#FDF2E4]/70 rounded-xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 text-xs bg-[#F6F5F0]/70 rounded-xl p-4">
                 <div className="flex flex-wrap gap-4 tabular-nums">
-                  <span className="font-bold text-[#114B38]">Ready: {importReadyRows.length}</span>
+                  <span className="font-bold text-[#172D40]">Ready: {importReadyRows.length}</span>
                   <span className="font-semibold text-[#8A5A00]">Duplicates: {duplicateRowCount}</span>
                   <span className="font-semibold text-[#8F2D1D]">Errors: {errorRowCount}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" checked={skipDuplicates} onChange={(e) => setSkipDuplicates(e.target.checked)} className="accent-[#114B38]" />
+                    <input type="checkbox" checked={skipDuplicates} onChange={(e) => setSkipDuplicates(e.target.checked)} className="accent-[#172D40]" />
                     Skip duplicates
                   </label>
-                  <select value={importMode} onChange={(e) => setImportMode(e.target.value as 'append' | 'replace')} className="px-2.5 py-1.5 rounded-lg border border-[#114B38]/18 bg-white font-semibold">
+                  <select value={importMode} onChange={(e) => setImportMode(e.target.value as 'append' | 'replace')} className="px-2.5 py-1.5 rounded-lg border border-[#172D40]/18 bg-white font-semibold">
                     <option value="append">Add to existing inventory</option>
                     <option value="replace">Replace entire inventory</option>
                   </select>
                 </div>
               </div>
 
-              <div className="max-h-72 overflow-y-auto border border-[#114B38]/12 rounded-xl">
+              <div className="max-h-72 overflow-y-auto border border-[#172D40]/12 rounded-xl">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#FDF2E4] sticky top-0 border-b border-[#114B38]/10">
+                  <thead className="bg-[#F6F5F0] sticky top-0 border-b border-[#172D40]/10">
                     <tr>
                       <th className="py-2 px-3">Row</th>
                       <th className="py-2 px-3">Medicine</th>
@@ -527,12 +527,12 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                       <th className="py-2 px-3">Validation</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#114B38]/8">
+                  <tbody className="divide-y divide-[#172D40]/8">
                     {validatedRows.slice(0, 100).map((r) => (
                       <tr key={r.rowNumber}>
                         <td className="py-2 px-3 font-mono tabular-nums">{r.rowNumber}</td>
-                        <td className="py-2 px-3 font-semibold text-[#114B38]">{r.name || '—'}</td>
-                        <td className="py-2 px-3 text-[#4A6058]">{r.genericName || '—'}</td>
+                        <td className="py-2 px-3 font-semibold text-[#172D40]">{r.name || '—'}</td>
+                        <td className="py-2 px-3 text-[#71808A]">{r.genericName || '—'}</td>
                         <td className="py-2 px-3">{r.availability}</td>
                         <td className="py-2 px-3">
                           {r.errors.length > 0 ? (
@@ -540,7 +540,7 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
                           ) : r.isDuplicate ? (
                             <span className="text-[#8A5A00] font-semibold">Duplicate</span>
                           ) : (
-                            <span className="text-[#114B38] font-semibold">Ready</span>
+                            <span className="text-[#172D40] font-semibold">Ready</span>
                           )}
                         </td>
                       </tr>
@@ -550,12 +550,12 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
               </div>
 
               <div className="flex justify-end gap-2">
-                <button type="button" onClick={() => { setRawRows([]); setHeaders([]); }} className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold cursor-pointer">Clear Preview</button>
+                <button type="button" onClick={() => { setRawRows([]); setHeaders([]); }} className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold cursor-pointer">Clear Preview</button>
                 <button
                   type="button"
                   disabled={importing || importReadyRows.length === 0}
                   onClick={() => { if (importMode === 'replace') setConfirmReplaceOpen(true); else void executeImport(); }}
-                  className="px-5 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] disabled:opacity-50 cursor-pointer"
                 >
                   {importing ? 'Publishing…' : `Confirm & Publish (${importReadyRows.length})`}
                 </button>
@@ -566,19 +566,19 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
       )}
 
       {tab === 'history' && (
-        <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6">
-          <h3 className="font-display text-lg font-bold text-[#114B38] mb-4">Inventory Update History</h3>
+        <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6">
+          <h3 className="font-display text-lg font-bold text-[#172D40] mb-4">Inventory Update History</h3>
           {inventoryLogs.length === 0 ? (
-            <p className="text-sm text-[#4A6058]">No inventory audit events recorded yet.</p>
+            <p className="text-sm text-[#71808A]">No inventory audit events recorded yet.</p>
           ) : (
-            <div className="divide-y divide-[#114B38]/8">
+            <div className="divide-y divide-[#172D40]/8">
               {inventoryLogs.map((log) => (
                 <div key={log.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
                   <div>
-                    <p className="font-semibold text-[#114B38]">{log.summary}</p>
-                    <p className="text-xs text-[#4A6058]">{log.actorEmail || log.actorUid}</p>
+                    <p className="font-semibold text-[#172D40]">{log.summary}</p>
+                    <p className="text-xs text-[#71808A]">{log.actorEmail || log.actorUid}</p>
                   </div>
-                  <span className="text-xs font-mono text-[#4A6058] tabular-nums">{formatDateTime(log.createdAt)}</span>
+                  <span className="text-xs font-mono text-[#71808A] tabular-nums">{formatDateTime(log.createdAt)}</span>
                 </div>
               ))}
             </div>
@@ -587,14 +587,14 @@ export function InventoryManager({ profile, inventory, auditLogs, onRefresh }: P
       )}
 
       {confirmReplaceOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0B3527]/50 flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-2xl p-6 border border-[#114B38]/15 space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#0F1E2A]/50 flex items-center justify-center p-4">
+          <div className="max-w-md w-full bg-white rounded-2xl p-6 border border-[#172D40]/15 space-y-4">
             <h3 className="font-display text-xl font-bold text-[#8F2D1D]">Replace Entire Inventory?</h3>
-            <p className="text-sm text-[#4A6058]">
+            <p className="text-sm text-[#71808A]">
               This removes all {inventory.length} existing medicines and publishes {importReadyRows.length} new rows from your file.
             </p>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmReplaceOpen(false)} className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold cursor-pointer">Cancel</button>
+              <button type="button" onClick={() => setConfirmReplaceOpen(false)} className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold cursor-pointer">Cancel</button>
               <button type="button" disabled={importing} onClick={executeImport} className="px-4 py-2 rounded-lg bg-[#8F2D1D] text-white text-xs font-bold cursor-pointer">
                 {importing ? 'Replacing…' : 'Confirm Replace'}
               </button>

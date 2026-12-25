@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 import { jsPDF } from 'jspdf';
 
-export async function generateQrDataUrl(url: string, darkColor = '#114B38'): Promise<string> {
+export async function generateQrDataUrl(url: string, darkColor = '#172D40'): Promise<string> {
   return QRCode.toDataURL(url, {
     width: 640,
     margin: 2,
@@ -18,7 +18,7 @@ export async function downloadQrPng(params: {
   pharmacyName: string;
   primaryColor?: string;
 }): Promise<void> {
-  const dark = params.primaryColor || '#114B38';
+  const dark = params.primaryColor || '#172D40';
   const qrDataUrl = await generateQrDataUrl(params.url, dark);
 
   // Compose a crisp counter-ready PNG card using HTML5 Canvas
@@ -29,7 +29,7 @@ export async function downloadQrPng(params: {
   if (!ctx) throw new Error('Canvas not supported in this browser.');
 
   // Warm cream card backdrop
-  ctx.fillStyle = '#FDF2E4';
+  ctx.fillStyle = '#F6F5F0';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Top forest green header band
@@ -42,7 +42,7 @@ export async function downloadQrPng(params: {
   const title = params.pharmacyName.length > 28 ? params.pharmacyName.slice(0, 27) + '…' : params.pharmacyName;
   ctx.fillText(title, canvas.width / 2, 108);
 
-  ctx.fillStyle = '#8DBD42';
+  ctx.fillStyle = '#287C78';
   ctx.font = '600 22px "Nunito Sans", system-ui, sans-serif';
   ctx.fillText('VERIFIED PHARMACY INFORMATION', canvas.width / 2, 152);
 
@@ -69,7 +69,7 @@ export async function downloadQrPng(params: {
   ctx.font = 'bold 34px "Baloo 2", system-ui, sans-serif';
   ctx.fillText('Scan to view pharmacy information', canvas.width / 2, 955);
 
-  ctx.fillStyle = '#4A6058';
+  ctx.fillStyle = '#71808A';
   ctx.font = '500 22px "Nunito Sans", system-ui, sans-serif';
   ctx.fillText('Licences · Registered Pharmacist · Medicine Availability', canvas.width / 2, 1002);
 
@@ -78,7 +78,7 @@ export async function downloadQrPng(params: {
   const displayUrl = params.url.length > 48 ? params.url.slice(0, 47) + '…' : params.url;
   ctx.fillText(displayUrl, canvas.width / 2, 1068);
 
-  ctx.fillStyle = '#4A6058';
+  ctx.fillStyle = '#71808A';
   ctx.font = '500 18px "Nunito Sans", system-ui, sans-serif';
   ctx.fillText('Powered by OurPharma', canvas.width / 2, 1110);
 
@@ -98,7 +98,7 @@ export async function downloadQrPdf(params: {
   phone?: string;
   primaryColor?: string;
 }): Promise<void> {
-  const dark = params.primaryColor || '#114B38';
+  const dark = params.primaryColor || '#172D40';
   const qrDataUrl = await generateQrDataUrl(params.url, dark);
 
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });

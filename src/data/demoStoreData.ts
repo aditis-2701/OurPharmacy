@@ -165,8 +165,8 @@ export const DEMO_PROFILE_SEED = {
   hospitalNotes:
     'When Hospital Mode is enabled, this section and the PTR / PTC / MRP pricing columns appear automatically for clinic and institutional stores.',
   logoUrl: '',
-  brandPrimaryColor: '#114B38',
-  brandAccentColor: '#8DBD42',
+  brandPrimaryColor: '#172D40',
+  brandAccentColor: '#287C78',
   address: 'Shop 00, Sample Market Road, Gomti Nagar (Demo Address)',
   city: 'Lucknow',
   state: 'Uttar Pradesh',

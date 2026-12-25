@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { auth, authPersistenceReady, googleProvider, testConnection, getReadableErrorMessage } from '@/src/lib/firebase';
 import { checkIsStoreAdmin, isBootstrappedAdminEmail } from '@/src/lib/firestoreApi';
 
@@ -10,6 +10,7 @@ interface AuthContextValue {
   signingIn: boolean;
   authError: string | null;
   signInWithGoogle: () => Promise<boolean>;
+  signInWithEmail: (email: string, pass: string) => Promise<boolean>;
   logout: () => Promise<void>;
   clearAuthError: () => void;
 }
@@ -73,6 +74,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [evaluateAdmin]);
 
+  const signInWithEmail = useCallback(async (email: string, pass: string) => {
+    setSigningIn(true);
+    setAuthError(null);
+    try {
+      await authPersistenceReady;
+      const result = await signInWithEmailAndPassword(auth, email.trim(), pass);
+      setFirebaseUser(result.user);
+      const ok = await evaluateAdmin(result.user);
+      if (!ok) {
+        setAuthError(
+          `Signed in as ${result.user.email}, which is not authorized as an administrator for this pharmacy.`
+        );
+      }
+      return ok;
+    } catch (err) {
+      setAuthError(getReadableErrorMessage(err));
+      return false;
+    } finally {
+      setSigningIn(false);
+    }
+  }, [evaluateAdmin]);
+
   const logout = useCallback(async () => {
     setAuthError(null);
     await signOut(auth);
@@ -89,6 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signingIn,
         authError,
         signInWithGoogle,
+        signInWithEmail,
         logout,
         clearAuthError: () => setAuthError(null),
       }}

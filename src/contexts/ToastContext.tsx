@@ -40,10 +40,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           {toasts.map((toast) => {
             const styles =
               toast.type === 'success'
-                ? 'bg-[#114B38] text-white border-[#8DBD42]/40'
+                ? 'bg-[#172D40] text-white border-[#287C78]/40'
                 : toast.type === 'error'
                 ? 'bg-[#8F2D1D] text-white border-[#F38A70]/50'
-                : 'bg-white text-[#114B38] border-[#114B38]/15';
+                : 'bg-white text-[#172D40] border-[#172D40]/15';
             const Icon =
               toast.type === 'success'
                 ? CheckCircle2

@@ -24,7 +24,7 @@ export function QrManager({ profile, settings, onPreviewWebsite }: Props) {
 
   useEffect(() => {
     let active = true;
-    generateQrDataUrl(publicUrl, profile.brandPrimaryColor || '#114B38')
+    generateQrDataUrl(publicUrl, profile.brandPrimaryColor || '#172D40')
       .then((data) => {
         if (active) setQrSrc(data);
       })
@@ -82,68 +82,68 @@ export function QrManager({ profile, settings, onPreviewWebsite }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-bold text-[#114B38]">Billing Counter QR Code</h2>
-        <p className="text-sm text-[#4A6058]">
+        <h2 className="font-display text-2xl font-bold text-[#172D40]">Billing Counter QR Code</h2>
+        <p className="text-sm text-[#71808A]">
           Download a counter-ready PNG or A5 printable PDF pointing directly to your pharmacy website.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 bg-[#FDF2E4] border border-[#114B38]/15 rounded-2xl overflow-hidden text-center">
-          <div className="py-5 px-4 text-white" style={{ backgroundColor: profile.brandPrimaryColor || '#114B38' }}>
+        <div className="lg:col-span-5 bg-[#F6F5F0] border border-[#172D40]/15 rounded-2xl overflow-hidden text-center">
+          <div className="py-5 px-4 text-white" style={{ backgroundColor: profile.brandPrimaryColor || '#172D40' }}>
             <h3 className="font-display text-xl font-bold leading-tight">{profile.name}</h3>
-            <p className="text-[11px] font-semibold text-[#8DBD42] mt-1 tracking-wide">
+            <p className="text-[11px] font-semibold text-[#287C78] mt-1 tracking-wide">
               VERIFIED PHARMACY INFORMATION
             </p>
           </div>
           <div className="p-6">
-            <div className="bg-white border border-[#114B38]/12 rounded-2xl p-4 inline-block">
+            <div className="bg-white border border-[#172D40]/12 rounded-2xl p-4 inline-block">
               {qrSrc ? (
                 <img src={qrSrc} alt={`QR code for ${profile.name}`} className="w-52 h-52 object-contain" />
               ) : (
-                <div className="w-52 h-52 flex items-center justify-center text-xs text-[#4A6058]">
+                <div className="w-52 h-52 flex items-center justify-center text-xs text-[#71808A]">
                   <RefreshCw className="w-5 h-5 animate-spin mr-2" /> Generating…
                 </div>
               )}
             </div>
-            <p className="font-display text-lg font-bold text-[#114B38] mt-4">Scan to view pharmacy information</p>
-            <p className="text-xs text-[#4A6058] mt-1">Licences · Registered Pharmacist · Medicine Availability</p>
-            <p className="font-mono text-[11px] text-[#114B38] mt-3 break-all">{publicUrl}</p>
+            <p className="font-display text-lg font-bold text-[#172D40] mt-4">Scan to view pharmacy information</p>
+            <p className="text-xs text-[#71808A] mt-1">Licences · Registered Pharmacist · Medicine Availability</p>
+            <p className="font-mono text-[11px] text-[#172D40] mt-3 break-all">{publicUrl}</p>
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-5">
+        <div className="lg:col-span-7 bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-5">
           <div>
-            <p className="text-xs font-bold text-[#114B38] mb-1.5">Active QR Website URL</p>
+            <p className="text-xs font-bold text-[#172D40] mb-1.5">Active QR Website URL</p>
             <div className="flex items-center gap-2">
-              <input type="text" readOnly value={publicUrl} className="flex-1 px-3.5 py-2 text-xs font-mono bg-[#FDF2E4]/60 rounded-lg border border-[#114B38]/15" />
-              <button type="button" onClick={handleCopy} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold text-[#114B38] hover:bg-[#FDF2E4] cursor-pointer">
+              <input type="text" readOnly value={publicUrl} className="flex-1 px-3.5 py-2 text-xs font-mono bg-[#F6F5F0]/60 rounded-lg border border-[#172D40]/15" />
+              <button type="button" onClick={handleCopy} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold text-[#172D40] hover:bg-[#F6F5F0] cursor-pointer">
                 <Copy className="w-3.5 h-3.5" /> Copy
               </button>
             </div>
           </div>
 
           {settings.customDomain && (
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#172B24] cursor-pointer">
-              <input type="checkbox" checked={useCustomDomain} onChange={(e) => setUseCustomDomain(e.target.checked)} className="w-4 h-4 accent-[#114B38]" />
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#243746] cursor-pointer">
+              <input type="checkbox" checked={useCustomDomain} onChange={(e) => setUseCustomDomain(e.target.checked)} className="w-4 h-4 accent-[#172D40]" />
               Use configured custom domain ({settings.customDomain})
             </label>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <button type="button" disabled={exporting !== null} onClick={handlePng} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#114B38] text-white text-sm font-bold hover:bg-[#0B3527] disabled:opacity-60 cursor-pointer">
+            <button type="button" disabled={exporting !== null} onClick={handlePng} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#172D40] text-white text-sm font-bold hover:bg-[#0F1E2A] disabled:opacity-60 cursor-pointer">
               <Download className="w-4 h-4" />
               {exporting === 'png' ? 'Generating PNG…' : 'Download PNG Standee'}
             </button>
-            <button type="button" disabled={exporting !== null} onClick={handlePdf} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#114B38] text-[#114B38] text-sm font-bold hover:bg-[#FDF2E4] disabled:opacity-60 cursor-pointer">
+            <button type="button" disabled={exporting !== null} onClick={handlePdf} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#172D40] text-[#172D40] text-sm font-bold hover:bg-[#F6F5F0] disabled:opacity-60 cursor-pointer">
               <FileDown className="w-4 h-4" />
               {exporting === 'pdf' ? 'Generating PDF…' : 'Download Print-Ready PDF'}
             </button>
           </div>
 
-          <div className="pt-4 border-t border-[#114B38]/10 text-xs text-[#4A6058] space-y-2 leading-relaxed">
+          <div className="pt-4 border-t border-[#172D40]/10 text-xs text-[#71808A] space-y-2 leading-relaxed">
             <p><strong>Print tip:</strong> Print the PDF at 100% scale on A5 matte cardstock for acrylic billing stands.</p>
-            <button type="button" onClick={onPreviewWebsite} className="inline-flex items-center gap-1 font-bold text-[#114B38] hover:underline pt-1 cursor-pointer">
+            <button type="button" onClick={onPreviewWebsite} className="inline-flex items-center gap-1 font-bold text-[#172D40] hover:underline pt-1 cursor-pointer">
               Preview website <ExternalLink className="w-3.5 h-3.5" />
             </button>
           </div>

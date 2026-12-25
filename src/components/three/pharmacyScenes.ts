@@ -702,7 +702,7 @@ export function buildQrStandeeScene(
   // Ceramic counter bell / puck beside standee
   const bellBase = new THREE.Mesh(
     new THREE.CylinderGeometry(0.28, 0.32, 0.08, 32),
-    new THREE.MeshStandardMaterial({ color: '#172B24', roughness: 0.55, metalness: 0.12 })
+    new THREE.MeshStandardMaterial({ color: '#243746', roughness: 0.55, metalness: 0.12 })
   );
   bellBase.position.set(0.82, 0.04, 0.18);
   bellBase.castShadow = true;

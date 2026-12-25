@@ -39,10 +39,10 @@ function StagePlaceholder({ bgHex, label }: { bgHex: string; label?: string }) {
       aria-label={label || 'Loading 3D pharmacy illustration'}
     >
       <div className="relative w-14 h-14 flex items-center justify-center">
-        <div className="absolute w-14 h-4.5 rounded-md bg-[#114B38]/14 animate-pulse" />
-        <div className="absolute h-14 w-4.5 rounded-md bg-[#114B38]/14 animate-pulse" />
+        <div className="absolute w-14 h-4.5 rounded-md bg-[#172D40]/14 animate-pulse" />
+        <div className="absolute h-14 w-4.5 rounded-md bg-[#172D40]/14 animate-pulse" />
       </div>
-      <span className="text-xs font-semibold text-[#114B38]/55">Preparing 3D view…</span>
+      <span className="text-xs font-semibold text-[#172D40]/55">Preparing 3D view…</span>
     </div>
   );
 }
@@ -52,7 +52,7 @@ export function LazyBlenderStage({
   primary,
   accent,
   storeName = 'OurPharma',
-  bgHex = '#F5E8D4',
+  bgHex = '#DCE8F0',
   preset = 'counter',
   paused = false,
   ariaLabel,

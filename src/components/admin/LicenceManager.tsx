@@ -144,8 +144,8 @@ export function LicenceManager({
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#114B38]">Drug Licences</h2>
-          <p className="text-sm text-[#4A6058]">
+          <h2 className="font-display text-2xl font-bold text-[#172D40]">Drug Licences</h2>
+          <p className="text-sm text-[#71808A]">
             Publicly display licence metadata while keeping uploaded PDF/image scans strictly private.
           </p>
         </div>
@@ -153,7 +153,7 @@ export function LicenceManager({
           <button
             type="button"
             onClick={() => setPreviewMode((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#114B38]/20 bg-white text-xs font-semibold text-[#114B38] hover:bg-[#FDF2E4] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#172D40]/20 bg-white text-xs font-semibold text-[#172D40] hover:bg-[#F6F5F0] cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             {previewMode ? 'Exit Public Preview' : 'Preview Public View'}
@@ -164,7 +164,7 @@ export function LicenceManager({
               resetForm();
               setShowForm(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Licence
@@ -173,18 +173,18 @@ export function LicenceManager({
       </div>
 
       {showForm && (
-        <form onSubmit={handleSave} className="bg-white border border-[#114B38]/20 rounded-2xl p-6 space-y-4">
+        <form onSubmit={handleSave} className="bg-white border border-[#172D40]/20 rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg font-bold text-[#114B38]">
+            <h3 className="font-display text-lg font-bold text-[#172D40]">
               {editingId ? 'Edit Licence' : 'New Drug Licence'}
             </h3>
-            <button type="button" onClick={resetForm} className="text-[#4A6058] hover:text-[#114B38] cursor-pointer">
+            <button type="button" onClick={resetForm} className="text-[#71808A] hover:text-[#172D40] cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">Licence Number *</span>
+              <span className="text-xs font-bold text-[#172D40]">Licence Number *</span>
               <input
                 type="text"
                 required
@@ -192,15 +192,15 @@ export function LicenceManager({
                 value={licenceNumber}
                 onChange={(e) => setLicenceNumber(e.target.value)}
                 placeholder="e.g. UP-LKO-20-123456"
-                className="mt-1.5 w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-[#114B38]/18"
+                className="mt-1.5 w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-[#172D40]/18"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">Licence Type *</span>
+              <span className="text-xs font-bold text-[#172D40]">Licence Type *</span>
               <select
                 value={licenceType}
                 onChange={(e) => setLicenceType(e.target.value)}
-                className="mt-1.5 w-full px-3.5 py-2 text-sm rounded-lg border border-[#114B38]/18 bg-white"
+                className="mt-1.5 w-full px-3.5 py-2 text-sm rounded-lg border border-[#172D40]/18 bg-white"
               >
                 {LICENCE_TYPES.map((t) => (
                   <option key={t} value={t}>{t}</option>
@@ -208,42 +208,42 @@ export function LicenceManager({
               </select>
             </label>
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">Licence Holder Name *</span>
+              <span className="text-xs font-bold text-[#172D40]">Licence Holder Name *</span>
               <input
                 type="text"
                 required
                 maxLength={140}
                 value={holderName}
                 onChange={(e) => setHolderName(e.target.value)}
-                className="mt-1.5 w-full px-3.5 py-2 text-sm rounded-lg border border-[#114B38]/18"
+                className="mt-1.5 w-full px-3.5 py-2 text-sm rounded-lg border border-[#172D40]/18"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">Premises Address</span>
+              <span className="text-xs font-bold text-[#172D40]">Premises Address</span>
               <input
                 type="text"
                 maxLength={300}
                 value={premisesAddress}
                 onChange={(e) => setPremisesAddress(e.target.value)}
-                className="mt-1.5 w-full px-3.5 py-2 text-sm rounded-lg border border-[#114B38]/18"
+                className="mt-1.5 w-full px-3.5 py-2 text-sm rounded-lg border border-[#172D40]/18"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">Issue Date</span>
-              <input type="date" value={issuedDate} onChange={(e) => setIssuedDate(e.target.value)} className="mt-1.5 w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-[#114B38]/18" />
+              <span className="text-xs font-bold text-[#172D40]">Issue Date</span>
+              <input type="date" value={issuedDate} onChange={(e) => setIssuedDate(e.target.value)} className="mt-1.5 w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-[#172D40]/18" />
             </label>
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">Valid Until</span>
-              <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="mt-1.5 w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-[#114B38]/18" />
+              <span className="text-xs font-bold text-[#172D40]">Valid Until</span>
+              <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} className="mt-1.5 w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-[#172D40]/18" />
             </label>
           </div>
-          <label className="inline-flex items-center gap-2 text-sm text-[#172B24] cursor-pointer">
-            <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="w-4 h-4 accent-[#114B38]" />
+          <label className="inline-flex items-center gap-2 text-sm text-[#243746] cursor-pointer">
+            <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="w-4 h-4 accent-[#172D40]" />
             Publish metadata (number, type, holder, validity) on website
           </label>
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={resetForm} className="px-4 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold cursor-pointer">Cancel</button>
-            <button type="submit" disabled={saving} className="px-5 py-2 rounded-lg bg-[#114B38] text-white text-xs font-bold hover:bg-[#0B3527] disabled:opacity-60 cursor-pointer">
+            <button type="button" onClick={resetForm} className="px-4 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold cursor-pointer">Cancel</button>
+            <button type="submit" disabled={saving} className="px-5 py-2 rounded-lg bg-[#172D40] text-white text-xs font-bold hover:bg-[#0F1E2A] disabled:opacity-60 cursor-pointer">
               {saving ? 'Saving…' : 'Save Licence'}
             </button>
           </div>
@@ -251,8 +251,8 @@ export function LicenceManager({
       )}
 
       {licences.length === 0 ? (
-        <div className="bg-white border border-[#114B38]/10 rounded-2xl p-10 text-center text-sm text-[#4A6058]">
-          <FileText className="w-8 h-8 mx-auto mb-2 text-[#114B38]/35" />
+        <div className="bg-white border border-[#172D40]/10 rounded-2xl p-10 text-center text-sm text-[#71808A]">
+          <FileText className="w-8 h-8 mx-auto mb-2 text-[#172D40]/35" />
           No drug licences added yet. Add Form 20, Form 21, or hospital licences to display them on your website.
         </div>
       ) : (
@@ -263,14 +263,14 @@ export function LicenceManager({
               const docRec = docByLicenceId.get(lic.id);
               const daysLeft = daysUntilDateString(lic.validUntil);
               return (
-                <div key={lic.id} className="bg-white border border-[#114B38]/12 rounded-xl p-5 flex flex-col">
+                <div key={lic.id} className="bg-white border border-[#172D40]/12 rounded-xl p-5 flex flex-col">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="text-xs font-semibold text-[#4A6058]">{lic.licenceType}</span>
-                    <span className="text-xs font-bold text-[#114B38]">{lic.isPublished ? 'Published' : 'Draft'}</span>
+                    <span className="text-xs font-semibold text-[#71808A]">{lic.licenceType}</span>
+                    <span className="text-xs font-bold text-[#172D40]">{lic.isPublished ? 'Published' : 'Draft'}</span>
                   </div>
-                  <p className="font-mono text-base font-medium text-[#114B38] tabular-nums">{lic.licenceNumber}</p>
-                  <p className="text-sm text-[#4A6058] mt-1">Holder: {lic.holderName}</p>
-                  <p className="text-xs text-[#4A6058] mt-1 tabular-nums">
+                  <p className="font-mono text-base font-medium text-[#172D40] tabular-nums">{lic.licenceNumber}</p>
+                  <p className="text-sm text-[#71808A] mt-1">Holder: {lic.holderName}</p>
+                  <p className="text-xs text-[#71808A] mt-1 tabular-nums">
                     Valid until: {lic.validUntil || 'Not set'}
                     {daysLeft !== null && daysLeft <= 30 && (
                       <span className={daysLeft < 0 ? ' text-[#8F2D1D] font-bold' : ' text-[#9A6300] font-bold'}>
@@ -279,7 +279,7 @@ export function LicenceManager({
                     )}
                   </p>
                   {!previewMode && (
-                    <div className="mt-4 pt-3 border-t border-[#114B38]/8 flex flex-wrap items-center justify-between gap-2">
+                    <div className="mt-4 pt-3 border-t border-[#172D40]/8 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
@@ -288,19 +288,19 @@ export function LicenceManager({
                             uploadTargetRef.current = lic.id;
                             uploadInputRef.current?.click();
                           }}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#114B38] hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#172D40] hover:underline cursor-pointer"
                         >
                           <Upload className="w-3.5 h-3.5" />
                           {uploadingFor === lic.id ? 'Uploading…' : docRec ? 'Replace Private Scan' : 'Upload Private Scan'}
                         </button>
                         {docRec && (
-                          <a href={docRec.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F992E] hover:underline">
+                          <a href={docRec.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-[#287C78] hover:underline">
                             View <ExternalLink className="w-3 h-3" />
                           </a>
                         )}
                       </div>
                       <div className="flex items-center gap-2">
-                        <button type="button" onClick={() => openEdit(lic)} className="p-1.5 rounded-md text-[#4A6058] hover:text-[#114B38] hover:bg-[#FDF2E4] cursor-pointer" aria-label="Edit licence">
+                        <button type="button" onClick={() => openEdit(lic)} className="p-1.5 rounded-md text-[#71808A] hover:text-[#172D40] hover:bg-[#F6F5F0] cursor-pointer" aria-label="Edit licence">
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
                         <button type="button" onClick={() => handleDelete(lic)} className="p-1.5 rounded-md text-[#8F2D1D] hover:bg-[#F38A70]/15 cursor-pointer" aria-label="Delete licence">

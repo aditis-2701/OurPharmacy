@@ -4,6 +4,7 @@ import { ToastProvider } from '@/src/contexts/ToastContext';
 import { ErrorBoundary } from '@/src/components/common/ErrorBoundary';
 import { PageLoader } from '@/src/components/common/Skeletons';
 import { PharmacyWebsite } from '@/src/components/store/PharmacyWebsite';
+import { LanguageProvider } from '@/src/contexts/LanguageContext';
 import type { AppView } from '@/src/types/pharma';
 
 const LoginView = lazy(() =>
@@ -94,7 +95,9 @@ export default function App() {
     <ErrorBoundary>
       <ToastProvider>
         <AuthProvider>
-          <AppRouter />
+          <LanguageProvider>
+            <AppRouter />
+          </LanguageProvider>
         </AuthProvider>
       </ToastProvider>
     </ErrorBoundary>

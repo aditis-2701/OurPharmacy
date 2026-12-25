@@ -194,7 +194,7 @@ export function createBottleLabelTexture(
   const shortName = storeName.split(' ').slice(0, 2).join(' ').slice(0, 18);
   ctx.fillText(shortName, cx, 186);
 
-  ctx.fillStyle = '#4A6058';
+  ctx.fillStyle = '#71808A';
   ctx.font = '600 24px "Nunito Sans", system-ui, sans-serif';
   ctx.fillText('NEIGHBOURHOOD PHARMACY', cx, 232);
 
@@ -285,7 +285,7 @@ export function createQrFaceTexture(
   ctx.font = '700 26px "Nunito Sans", system-ui, sans-serif';
   ctx.fillText('Scan for Demo Stock', w / 2, 558);
 
-  ctx.fillStyle = '#4A6058';
+  ctx.fillStyle = '#71808A';
   ctx.font = '500 18px "Nunito Sans", system-ui, sans-serif';
   ctx.fillText('Hours · Details · Availability', w / 2, 594);
 

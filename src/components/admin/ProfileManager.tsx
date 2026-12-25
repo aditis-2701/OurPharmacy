@@ -150,9 +150,9 @@ export function ProfileManager({ profile, onRefresh }: Props) {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-xl border border-[#114B38]/12 bg-[#FDF2E4] flex items-center justify-center overflow-hidden shrink-0">
+          <div className="w-16 h-16 rounded-xl border border-[#172D40]/12 bg-[#F6F5F0] flex items-center justify-center overflow-hidden shrink-0">
             {logoUrl ? (
               <img src={logoUrl} alt="Pharmacy logo" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
             ) : (
@@ -160,8 +160,8 @@ export function ProfileManager({ profile, onRefresh }: Props) {
             )}
           </div>
           <div>
-            <h2 className="font-display text-xl font-bold text-[#114B38]">{profile.name}</h2>
-            <p className="text-xs text-[#4A6058]">
+            <h2 className="font-display text-xl font-bold text-[#172D40]">{profile.name}</h2>
+            <p className="text-xs text-[#71808A]">
               {profile.pharmacyType === 'hospital' ? 'Hospital / Institutional Pharmacy' : 'Retail Pharmacy'}
               <span aria-hidden="true"> · </span>
               Last verified: {formatDate(profile.lastVerifiedAt)}
@@ -181,7 +181,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
             type="button"
             disabled={uploadingLogo}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#114B38]/20 text-xs font-semibold text-[#114B38] hover:bg-[#FDF2E4] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#172D40]/20 text-xs font-semibold text-[#172D40] hover:bg-[#F6F5F0] disabled:opacity-50 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             {uploadingLogo ? 'Uploading…' : 'Upload Logo'}
@@ -190,7 +190,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
             type="button"
             disabled={verifying}
             onClick={handleVerify}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#8DBD42] bg-[#8DBD42]/15 text-xs font-bold text-[#114B38] hover:bg-[#8DBD42]/25 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#287C78] bg-[#287C78]/15 text-xs font-bold text-[#172D40] hover:bg-[#287C78]/25 cursor-pointer"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             {verifying ? 'Saving…' : 'Mark Verified'}
@@ -202,7 +202,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer ${
               profile.isPublished
                 ? 'bg-[#F8BC4A]/25 text-[#5E3C00] hover:bg-[#F8BC4A]/35'
-                : 'bg-[#114B38] text-white hover:bg-[#0B3527]'
+                : 'bg-[#172D40] text-white hover:bg-[#0F1E2A]'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -212,205 +212,205 @@ export function ProfileManager({ profile, onRefresh }: Props) {
       </div>
 
       {/* Store Identity & Contact */}
-      <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-5">
-        <h3 className="font-display text-lg font-bold text-[#114B38]">Store Details &amp; Contact</h3>
+      <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-5">
+        <h3 className="font-display text-lg font-bold text-[#172D40]">Store Details &amp; Contact</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Registered Pharmacy Name *</span>
+            <span className="text-xs font-bold text-[#172D40]">Registered Pharmacy Name *</span>
             <input
               type="text"
               required
               maxLength={140}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18 focus:outline-none focus:border-[#114B38]"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18 focus:outline-none focus:border-[#172D40]"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Pharmacy Type</span>
+            <span className="text-xs font-bold text-[#172D40]">Pharmacy Type</span>
             <select
               value={pharmacyType}
               onChange={(e) => setPharmacyType(e.target.value as PharmacyType)}
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18 bg-white focus:outline-none focus:border-[#114B38]"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18 bg-white focus:outline-none focus:border-[#172D40]"
             >
               <option value="retail">Retail Medical Store</option>
               <option value="hospital">Hospital / Institutional Pharmacy</option>
             </select>
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Licence Holder Name</span>
+            <span className="text-xs font-bold text-[#172D40]">Licence Holder Name</span>
             <input
               type="text"
               maxLength={140}
               value={licenceHolderName}
               onChange={(e) => setLicenceHolderName(e.target.value)}
               placeholder="Proprietor / Firm name"
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18 focus:outline-none focus:border-[#114B38]"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18 focus:outline-none focus:border-[#172D40]"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Short Tagline</span>
+            <span className="text-xs font-bold text-[#172D40]">Short Tagline</span>
             <input
               type="text"
               maxLength={200}
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18 focus:outline-none focus:border-[#114B38]"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18 focus:outline-none focus:border-[#172D40]"
             />
           </label>
           <label className="block md:col-span-2">
-            <span className="text-xs font-bold text-[#114B38]">Licensed Premises Address</span>
+            <span className="text-xs font-bold text-[#172D40]">Licensed Premises Address</span>
             <input
               type="text"
               maxLength={300}
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Shop No., Street, Landmark"
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18 focus:outline-none focus:border-[#114B38]"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18 focus:outline-none focus:border-[#172D40]"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">City</span>
+            <span className="text-xs font-bold text-[#172D40]">City</span>
             <input
               type="text"
               maxLength={100}
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
             />
           </label>
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">State</span>
+              <span className="text-xs font-bold text-[#172D40]">State</span>
               <input
                 type="text"
                 maxLength={100}
                 value={stateVal}
                 onChange={(e) => setStateVal(e.target.value)}
-                className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+                className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
               />
             </label>
             <label className="block">
-              <span className="text-xs font-bold text-[#114B38]">PIN Code</span>
+              <span className="text-xs font-bold text-[#172D40]">PIN Code</span>
               <input
                 type="text"
                 maxLength={12}
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
-                className="mt-1.5 w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-[#114B38]/18"
+                className="mt-1.5 w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-[#172D40]/18"
               />
             </label>
           </div>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Phone Number</span>
+            <span className="text-xs font-bold text-[#172D40]">Phone Number</span>
             <input
               type="tel"
               maxLength={30}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98XXXXXXXX"
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-[#172D40]/18"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">WhatsApp Number (optional)</span>
+            <span className="text-xs font-bold text-[#172D40]">WhatsApp Number (optional)</span>
             <input
               type="tel"
               maxLength={30}
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
               placeholder="9198XXXXXXXX"
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-[#172D40]/18"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Public Contact Email (optional)</span>
+            <span className="text-xs font-bold text-[#172D40]">Public Contact Email (optional)</span>
             <input
               type="email"
               maxLength={254}
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Google Maps Location URL (optional)</span>
+            <span className="text-xs font-bold text-[#172D40]">Google Maps Location URL (optional)</span>
             <input
               type="url"
               maxLength={500}
               value={mapsUrl}
               onChange={(e) => setMapsUrl(e.target.value)}
               placeholder="https://maps.google.com/..."
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
             />
           </label>
         </div>
       </div>
 
       {/* About Our Pharmacy */}
-      <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-4">
-        <h3 className="font-display text-lg font-bold text-[#114B38]">About Our Pharmacy</h3>
+      <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-4">
+        <h3 className="font-display text-lg font-bold text-[#172D40]">About Our Pharmacy</h3>
         <label className="block">
-          <span className="text-xs font-bold text-[#114B38]">Section Heading</span>
+          <span className="text-xs font-bold text-[#172D40]">Section Heading</span>
           <input
             type="text"
             maxLength={160}
             value={aboutHeading}
             onChange={(e) => setAboutHeading(e.target.value)}
             placeholder="e.g. Serving our neighborhood with honest guidance"
-            className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+            className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
           />
         </label>
         <label className="block">
-          <span className="text-xs font-bold text-[#114B38]">About Story</span>
+          <span className="text-xs font-bold text-[#172D40]">About Story</span>
           <textarea
             rows={4}
             maxLength={2000}
             value={aboutStory}
             onChange={(e) => setAboutStory(e.target.value)}
             placeholder="Share your pharmacy's commitment, history, and what visitors should know."
-            className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+            className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
           />
         </label>
       </div>
 
       {/* Hospital Pharmacy Section (shown only when hospital mode is selected) */}
       {pharmacyType === 'hospital' && (
-        <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-4">
-          <h3 className="font-display text-lg font-bold text-[#114B38]">Hospital Pharmacy Information</h3>
-          <p className="text-xs text-[#4A6058]">
+        <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-4">
+          <h3 className="font-display text-lg font-bold text-[#172D40]">Hospital Pharmacy Information</h3>
+          <p className="text-xs text-[#71808A]">
             Enabling Hospital Mode also unlocks Manufacturer, PTR, PTC, and MRP pricing fields inside your Medicine Inventory.
           </p>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Department / Institutional Heading</span>
+            <span className="text-xs font-bold text-[#172D40]">Department / Institutional Heading</span>
             <input
               type="text"
               maxLength={160}
               value={hospitalDepartment}
               onChange={(e) => setHospitalDepartment(e.target.value)}
               placeholder="e.g. Inpatient & Outpatient Pharmacy Wing"
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-bold text-[#114B38]">Hospital / Pricing Notes</span>
+            <span className="text-xs font-bold text-[#172D40]">Hospital / Pricing Notes</span>
             <textarea
               rows={3}
               maxLength={1000}
               value={hospitalNotes}
               onChange={(e) => setHospitalNotes(e.target.value)}
-              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#114B38]/18"
+              className="mt-1.5 w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#172D40]/18"
             />
           </label>
         </div>
       )}
 
       {/* Pharmacy Services (drives homepage "Why Choose Us" section) */}
-      <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-4">
+      <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-display text-lg font-bold text-[#114B38]">Pharmacy Services</h3>
-            <p className="text-xs text-[#4A6058]">
+            <h3 className="font-display text-lg font-bold text-[#172D40]">Pharmacy Services</h3>
+            <p className="text-xs text-[#71808A]">
               Shown in the &ldquo;Why Choose {profile.name}?&rdquo; section on the homepage.
             </p>
           </div>
@@ -418,7 +418,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
             type="button"
             disabled={services.length >= 8}
             onClick={() => setServices((prev) => [...prev, { title: '', description: '' }])}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#114B38]/20 text-xs font-bold text-[#114B38] hover:bg-[#FDF2E4] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#172D40]/20 text-xs font-bold text-[#172D40] hover:bg-[#F6F5F0] disabled:opacity-50 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Service
@@ -426,7 +426,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
         </div>
 
         {services.length === 0 ? (
-          <p className="text-xs text-[#4A6058] py-3">
+          <p className="text-xs text-[#71808A] py-3">
             No custom services added yet. Click &ldquo;Add Service&rdquo; to display what your pharmacy offers.
           </p>
         ) : (
@@ -434,7 +434,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
             {services.map((svc, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start p-3.5 rounded-xl bg-[#FDF2E4]/45 border border-[#114B38]/10"
+                className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start p-3.5 rounded-xl bg-[#F6F5F0]/45 border border-[#172D40]/10"
               >
                 <input
                   type="text"
@@ -446,7 +446,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
                     )
                   }
                   placeholder="Service title"
-                  className="md:col-span-4 px-3 py-2 text-sm rounded-lg border border-[#114B38]/18 bg-white focus:outline-none focus:border-[#114B38]"
+                  className="md:col-span-4 px-3 py-2 text-sm rounded-lg border border-[#172D40]/18 bg-white focus:outline-none focus:border-[#172D40]"
                 />
                 <input
                   type="text"
@@ -458,7 +458,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
                     )
                   }
                   placeholder="Short plain description of this service"
-                  className="md:col-span-7 px-3 py-2 text-sm rounded-lg border border-[#114B38]/18 bg-white focus:outline-none focus:border-[#114B38]"
+                  className="md:col-span-7 px-3 py-2 text-sm rounded-lg border border-[#172D40]/18 bg-white focus:outline-none focus:border-[#172D40]"
                 />
                 <button
                   type="button"
@@ -475,9 +475,9 @@ export function ProfileManager({ profile, onRefresh }: Props) {
       </div>
 
       {/* Opening Hours */}
-      <div className="bg-white border border-[#114B38]/12 rounded-2xl p-6 space-y-4">
-        <h3 className="font-display text-lg font-bold text-[#114B38]">Opening Hours</h3>
-        <div className="divide-y divide-[#114B38]/8">
+      <div className="bg-white border border-[#172D40]/12 rounded-2xl p-6 space-y-4">
+        <h3 className="font-display text-lg font-bold text-[#172D40]">Opening Hours</h3>
+        <div className="divide-y divide-[#172D40]/8">
           {WEEKDAY_ORDER.map((day) => {
             const d = hours[day];
             return (
@@ -487,10 +487,10 @@ export function ProfileManager({ profile, onRefresh }: Props) {
                     type="checkbox"
                     checked={!d.closed}
                     onChange={(e) => updateDay(day, { closed: !e.target.checked })}
-                    className="w-4 h-4 accent-[#114B38]"
+                    className="w-4 h-4 accent-[#172D40]"
                     id={`day-${day}`}
                   />
-                  <label htmlFor={`day-${day}`} className="text-sm font-semibold text-[#172B24]">
+                  <label htmlFor={`day-${day}`} className="text-sm font-semibold text-[#243746]">
                     {WEEKDAY_LABELS[day]}
                   </label>
                 </div>
@@ -502,14 +502,14 @@ export function ProfileManager({ profile, onRefresh }: Props) {
                       type="time"
                       value={d.open}
                       onChange={(e) => updateDay(day, { open: e.target.value })}
-                      className="px-2.5 py-1.5 rounded-lg border border-[#114B38]/18 font-mono tabular-nums"
+                      className="px-2.5 py-1.5 rounded-lg border border-[#172D40]/18 font-mono tabular-nums"
                     />
-                    <span className="text-[#4A6058]">to</span>
+                    <span className="text-[#71808A]">to</span>
                     <input
                       type="time"
                       value={d.close}
                       onChange={(e) => updateDay(day, { close: e.target.value })}
-                      className="px-2.5 py-1.5 rounded-lg border border-[#114B38]/18 font-mono tabular-nums"
+                      className="px-2.5 py-1.5 rounded-lg border border-[#172D40]/18 font-mono tabular-nums"
                     />
                   </div>
                 )}
@@ -523,7 +523,7 @@ export function ProfileManager({ profile, onRefresh }: Props) {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#114B38] text-white text-sm font-bold hover:bg-[#0B3527] disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#172D40] text-white text-sm font-bold hover:bg-[#0F1E2A] disabled:opacity-60 cursor-pointer"
         >
           <Save className="w-4 h-4" />
           {saving ? 'Saving to Cloud…' : 'Save Store Changes'}

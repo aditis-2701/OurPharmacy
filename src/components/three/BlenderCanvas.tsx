@@ -273,8 +273,8 @@ export function BlenderCanvas({
     return (
       <div className={`flex items-center justify-center bg-[#F5E9D6] ${className}`}>
         {fallback ?? (
-          <div className="text-center p-6 text-[#114B38]">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#114B38] flex items-center justify-center">
+          <div className="text-center p-6 text-[#172D40]">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#172D40] flex items-center justify-center">
               <div className="w-8 h-2.5 bg-[#FDF4E7] rounded-sm" />
             </div>
           </div>
