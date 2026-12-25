@@ -20,6 +20,7 @@ import {
   Pause,
   Phone,
   Play,
+  QrCode,
   RotateCw,
   Search,
   X,
@@ -514,6 +515,26 @@ export function PharmacyWebsite({ onAdminLogin, previewBundle, onExitPreview }: 
           )}
         </AnimatePresence>
       </header>
+
+      {/* Sticky Green Licence Tab & Customer QR Bar */}
+      <div className="sticky top-14 lg:top-16 z-30 bg-[#287C78] text-white shadow-sm border-t border-white/15 px-6 py-2">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
+          <a
+            href="#licences"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 transition-colors cursor-pointer"
+          >
+            <FileText className="w-4 h-4 text-[#B8D9D5]" />
+            <span>Drug Licence: {licences[0]?.licenceNumber || 'DEMO-UP-2026'} ({showDemoLabel ? 'DEMO' : 'Valid'})</span>
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#172D40] text-white hover:bg-[#0F1E2A] transition-colors cursor-pointer"
+          >
+            <QrCode className="w-4 h-4 text-[#B8D9D5]" />
+            <span>Customer QR Standee</span>
+          </a>
+        </div>
+      </div>
 
       <main className="flex-1">
         {error && (
